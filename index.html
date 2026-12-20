@@ -20,6 +20,10 @@
             --green-glow: rgba(52, 211, 153, 0.12);
             --green-border: rgba(52, 211, 153, 0.4);
             --green-text: #6ee7b7;
+
+            --blue-glow: rgba(56, 189, 248, 0.14);
+            --blue-border: rgba(56, 189, 248, 0.45);
+            --blue-text: #7dd3fc;
         }
 
         * {
@@ -99,12 +103,20 @@
             border: 1px solid var(--glass-border);
             display: flex;
             flex-direction: column;
+            transition: all 0.2s ease;
+        }
+
+        .stat-pill.clickable { cursor: pointer; }
+        .stat-pill.clickable:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
         }
 
         .stat-pill span.label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-pill span.value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
         .stat-pill.gold span.value { color: var(--gold-text); }
         .stat-pill.green span.value { color: var(--green-text); }
+        .stat-pill.blue span.value { color: var(--blue-text); }
 
         .action-buttons {
             display: flex;
@@ -257,7 +269,7 @@
             align-items: center;
         }
 
-        .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 
         button.filter-btn {
             background: rgba(255, 255, 255, 0.04);
@@ -272,6 +284,17 @@
 
         button.filter-btn:hover { background: var(--glass-hover); color: #fff; }
         button.filter-btn.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; }
+
+        button.filter-btn.new-btn.has-new {
+            border-color: var(--blue-border);
+            color: var(--blue-text);
+            background: rgba(56, 189, 248, 0.08);
+        }
+        button.filter-btn.new-btn.active {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: #38bdf8;
+            color: #fff;
+        }
 
         .search-box { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
 
@@ -312,8 +335,9 @@
         .map-card:hover { transform: translateY(-4px); background: var(--glass-hover); }
         .map-card.top100 { border-color: var(--gold-border); box-shadow: 0 8px 30px var(--gold-glow); }
         .map-card.completed { border-color: var(--green-border); box-shadow: 0 8px 25px var(--green-glow); }
-        .map-card.uncompleted { opacity: 0.78; }
-        .map-card.uncompleted:hover { opacity: 1; }
+        .map-card.is-new-card { border-color: var(--blue-border); box-shadow: 0 8px 25px var(--blue-glow); }
+        .map-card.uncompleted { opacity: 0.8; }
+        .map-card.uncompleted:hover, .map-card.is-new-card { opacity: 1; }
 
         .map-card.highlight-random {
             border-color: #38bdf8 !important;
@@ -346,7 +370,6 @@
             background: linear-gradient(to top, rgba(5, 5, 7, 0.96) 0%, transparent 65%);
         }
 
-        /* Бейдж тира с оригинальной иконкой */
         .tier-badge {
             position: absolute;
             top: 10px;
@@ -394,13 +417,14 @@
             top: 44px;
             left: 10px;
             z-index: 2;
-            background: rgba(56, 189, 248, 0.28);
-            border: 1px solid rgba(56, 189, 248, 0.6);
-            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.3);
+            border: 1px solid rgba(56, 189, 248, 0.65);
+            color: #bae6fd;
             padding: 2px 8px;
             border-radius: 6px;
             font-size: 0.68rem;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: 0.5px;
             backdrop-filter: blur(8px);
         }
 
@@ -484,6 +508,14 @@
             font-weight: 900;
         }
 
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
         .scroll-top-btn {
             position: fixed;
             bottom: 24px;
@@ -527,11 +559,15 @@
                         <span class="label">Всего карт</span>
                         <span class="value" id="stat-total">0</span>
                     </div>
-                    <div class="stat-pill green">
+                    <div class="stat-pill blue clickable" id="pill-new" title="Показать только новые карты">
+                        <span class="label">Новых</span>
+                        <span class="value" id="stat-new">0</span>
+                    </div>
+                    <div class="stat-pill green clickable" id="pill-completed" title="Показать пройденные">
                         <span class="label">Пройдено</span>
                         <span class="value" id="stat-completed">0</span>
                     </div>
-                    <div class="stat-pill gold">
+                    <div class="stat-pill gold clickable" id="pill-top100" title="Показать ПБ в Топ-100">
                         <span class="label">ПБ в Топ-100</span>
                         <span class="value" id="stat-top100">0</span>
                     </div>
@@ -558,15 +594,18 @@
             <div class="controls-row">
                 <div class="filter-group">
                     <button class="filter-btn active" data-filter="all">Все карты</button>
-                    <button class="filter-btn" data-filter="new" id="new-filter-btn">🆕 Новые (0)</button>
+                    <button class="filter-btn new-btn" data-filter="new" id="new-filter-btn">🆕 Только новые (0)</button>
                     <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
                     <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
                     <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
+                    <button class="btn-secondary" id="clear-new-btn" style="display: none;" title="Убрать синие метки NEW со всех карт">🧹 Очистить NEW</button>
                 </div>
 
                 <div class="search-box">
                     <select id="sort-select" title="Сортировка">
                         <option value="default">Сортировка: По умолчанию</option>
+                        <option value="newest-first">🆕 Сначала новые</option>
+                        <option value="oldest-first">Сначала старые</option>
                         <option value="status-top100">Статус: Сначала Топ-100</option>
                         <option value="status-uncompleted">Статус: Сначала не пройденные</option>
                         <option value="status-completed">Статус: Сначала пройденные</option>
@@ -603,12 +642,12 @@
     <script>
         const STORAGE_PROGRESS_KEY = 'cs_kz_manual_progress_v1';
         const STORAGE_MAPS_KEY = 'cs_kz_cached_maps_v1';
-        const STORAGE_NEW_KEY = 'cs_kz_newly_added_v1';
+        const STORAGE_NEW_KEY = 'cs_kz_newly_added_v2'; // { "kz_map": timestamp }
         const TIER_ICON_BASE = 'https://cloud.' + 'cybershoke.net' + '/pages/leaderboard/tiers/';
 
         let allMaps = [];
         let userProgress = {};
-        let newlyAddedSet = new Set();
+        let newlyAddedMap = {}; // { "kz_name": 1797700000000 }
         let currentStatusFilter = 'all';
 
         function getTierIconUrl(tier) {
@@ -630,17 +669,42 @@
 
             try {
                 const rawNew = localStorage.getItem(STORAGE_NEW_KEY);
-                if (rawNew) newlyAddedSet = new Set(JSON.parse(rawNew));
-            } catch (e) { newlyAddedSet = new Set(); }
+                if (rawNew) {
+                    const parsed = JSON.parse(rawNew);
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach((name, idx) => { newlyAddedMap[name] = Date.now() - idx; });
+                    } else if (typeof parsed === 'object' && parsed !== null) {
+                        newlyAddedMap = parsed;
+                    }
+                }
+            } catch (e) { newlyAddedMap = {}; }
         }
 
         function saveUserProgress() {
             localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(userProgress));
         }
 
-        function saveNewSet() {
-            localStorage.setItem(STORAGE_NEW_KEY, JSON.stringify([...newlyAddedSet]));
-            document.getElementById('new-filter-btn').textContent = `🆕 Новые (${newlyAddedSet.size})`;
+        function saveNewMap() {
+            localStorage.setItem(STORAGE_NEW_KEY, JSON.stringify(newlyAddedMap));
+            updateNewCounters();
+        }
+
+        function updateNewCounters() {
+            const count = Object.keys(newlyAddedMap).length;
+            const filterBtn = document.getElementById('new-filter-btn');
+            const clearBtn = document.getElementById('clear-new-btn');
+            const statNew = document.getElementById('stat-new');
+
+            filterBtn.textContent = `🆕 Только новые (${count})`;
+            statNew.textContent = count;
+
+            if (count > 0) {
+                filterBtn.classList.add('has-new');
+                clearBtn.style.display = 'inline-block';
+            } else {
+                filterBtn.classList.remove('has-new');
+                clearBtn.style.display = 'none';
+            }
         }
 
         function getMapFlags(mapName) {
@@ -677,6 +741,14 @@
             return 'uncompleted';
         }
 
+        function setFilter(filterName) {
+            currentStatusFilter = filterName;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            const targetBtn = document.querySelector(`.filter-btn[data-filter="${filterName}"]`);
+            if (targetBtn) targetBtn.classList.add('active');
+            renderMaps();
+        }
+
         function updateStats() {
             const total = allMaps.length;
             let completed = 0;
@@ -703,7 +775,7 @@
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-completed').textContent = `${completed} (${total ? Math.round(completed / total * 100) : 0}%)`;
             document.getElementById('stat-top100').textContent = top100;
-            document.getElementById('new-filter-btn').textContent = `🆕 Новые (${newlyAddedSet.size})`;
+            updateNewCounters();
 
             const panel = document.getElementById('tier-progress-panel');
             const selectedTier = document.getElementById('tier-filter').value;
@@ -751,7 +823,7 @@
                 const status = getMapStatus(map.name);
                 let matchesStatus = false;
                 if (currentStatusFilter === 'all') matchesStatus = true;
-                else if (currentStatusFilter === 'new') matchesStatus = newlyAddedSet.has(map.name);
+                else if (currentStatusFilter === 'new') matchesStatus = Boolean(newlyAddedMap[map.name]);
                 else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100');
                 else matchesStatus = (currentStatusFilter === status);
 
@@ -761,7 +833,19 @@
                 return matchesStatus && matchesSearch && matchesTier;
             });
 
-            if (sortBy === 'status-top100') {
+            if (sortBy === 'newest-first') {
+                filtered = [...filtered].sort((a, b) => {
+                    const timeA = newlyAddedMap[a.name] || 0;
+                    const timeB = newlyAddedMap[b.name] || 0;
+                    return timeB - timeA;
+                });
+            } else if (sortBy === 'oldest-first') {
+                filtered = [...filtered].sort((a, b) => {
+                    const timeA = newlyAddedMap[a.name] || 0;
+                    const timeB = newlyAddedMap[b.name] || 0;
+                    return timeA - timeB;
+                });
+            } else if (sortBy === 'status-top100') {
                 const order = { top100: 1, completed: 2, uncompleted: 3 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-uncompleted') {
@@ -789,19 +873,25 @@
 
             grid.innerHTML = '';
 
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state glass-panel">По выбранным фильтрам карт не найдено.</div>`;
+                return;
+            }
+
             filtered.forEach(map => {
                 const status = getMapStatus(map.name);
                 const flags = getMapFlags(map.name);
+                const isNew = Boolean(newlyAddedMap[map.name]);
 
                 let badgeText = 'Не пройдена';
                 if (status === 'top100') badgeText = '👑 ПБ в Топ-100';
                 if (status === 'completed') badgeText = '✅ Пройдена';
 
                 const mapUrl = 'https://cybershoke.net' + '/ru/cs2/leaderboard/kz/maps/' + encodeURIComponent(map.name);
-                const isNewHtml = newlyAddedSet.has(map.name) ? '<span class="new-badge">NEW</span>' : '';
+                const isNewHtml = isNew ? '<span class="new-badge">NEW</span>' : '';
 
                 const card = document.createElement('div');
-                card.className = `map-card ${status}`;
+                card.className = `map-card ${status} ${isNew && status === 'uncompleted' ? 'is-new-card' : ''}`;
                 card.id = 'card-' + map.name;
                 card.innerHTML = `
                     <div class="card-image-wrap">
@@ -837,11 +927,25 @@
 
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                currentStatusFilter = e.target.dataset.filter;
-                renderMaps();
+                setFilter(e.target.dataset.filter);
             });
+        });
+
+        // Клики по счётчикам в шапке
+        document.getElementById('pill-new').addEventListener('click', () => setFilter('new'));
+        document.getElementById('pill-completed').addEventListener('click', () => setFilter('completed'));
+        document.getElementById('pill-top100').addEventListener('click', () => setFilter('top100'));
+
+        // Очистка меток NEW
+        document.getElementById('clear-new-btn').addEventListener('click', () => {
+            newlyAddedMap = {};
+            saveNewMap();
+            if (currentStatusFilter === 'new') {
+                setFilter('all');
+            } else {
+                renderMaps();
+            }
+            showToast('🧹 Все синие метки <b>NEW</b> очищены.');
         });
 
         document.getElementById('search-input').addEventListener('input', renderMaps);
@@ -852,14 +956,11 @@
         document.getElementById('sort-select').addEventListener('change', renderMaps);
 
         document.getElementById('reset-filters-btn').addEventListener('click', () => {
-            currentStatusFilter = 'all';
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
             document.getElementById('sort-select').value = 'default';
             document.getElementById('tier-filter').value = 'all';
             document.getElementById('search-input').value = '';
+            setFilter('all');
             updateStats();
-            renderMaps();
         });
 
         document.getElementById('random-btn').addEventListener('click', () => {
@@ -952,10 +1053,11 @@
             if (fetchedMaps && fetchedMaps.length > 0) {
                 const existingMapObj = new Map(allMaps.map(m => [m.name, m]));
                 const newItems = [];
+                const nowTs = Date.now();
 
-                fetchedMaps.forEach(item => {
+                fetchedMaps.forEach((item, idx) => {
                     if (!prevNames.has(item.name) && prevNames.size > 0) {
-                        newlyAddedSet.add(item.name);
+                        newlyAddedMap[item.name] = nowTs - idx;
                         newItems.push(item);
                     }
                     existingMapObj.set(item.name, item);
@@ -968,7 +1070,7 @@
                     allMaps = [...newItems, ...keptOld];
                 }
 
-                saveNewSet();
+                saveNewMap();
                 localStorage.setItem(STORAGE_MAPS_KEY, JSON.stringify(allMaps));
                 document.getElementById('last-updated').textContent = `Карт в базе: ${allMaps.length} • Обновлено: ${updatedText}`;
                 updateStats();
@@ -994,7 +1096,11 @@
         document.getElementById('refresh-btn').addEventListener('click', () => refreshMapsList(true));
 
         document.getElementById('export-btn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(userProgress, null, 2)], { type: 'application/json' });
+            const backupPayload = {
+                progress: userProgress,
+                newlyAdded: newlyAddedMap
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1015,8 +1121,14 @@
                 try {
                     const imported = JSON.parse(ev.target.result);
                     if (typeof imported === 'object' && imported !== null) {
-                        userProgress = imported;
+                        if (imported.progress) {
+                            userProgress = imported.progress;
+                            if (imported.newlyAdded) newlyAddedMap = imported.newlyAdded;
+                        } else {
+                            userProgress = imported;
+                        }
                         saveUserProgress();
+                        saveNewMap();
                         updateStats();
                         renderMaps();
                         showToast('✅ Твои отметки успешно восстановлены из файла!');
