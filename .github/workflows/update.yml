@@ -2,8 +2,8 @@ name: Update CYBERSHOKE KZ Maps
 
 on:
   schedule:
-    # Запуск каждый день в 13:00 по МСК (10:00 UTC)
-    - cron: '0 10 * * *'
+    # Запуск каждый час (на 15-й минуте каждого часа)
+    - cron: '15 * * * *'
   workflow_dispatch:
 
 permissions:
