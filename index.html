@@ -151,7 +151,6 @@
             color: #fff;
         }
 
-        /* Прогресс по тирам */
         .tier-progress-panel {
             padding: 1rem 1.5rem;
             margin-bottom: 1.25rem;
@@ -278,11 +277,6 @@
         input[type="text"]:focus, select:focus { border-color: rgba(255, 255, 255, 0.35); }
         select option { background: #111116; color: #f3f4f6; }
 
-        .shown-counter {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
         .maps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -308,7 +302,6 @@
         .map-card.uncompleted { opacity: 0.78; }
         .map-card.uncompleted:hover { opacity: 1; }
 
-        /* Подсветка случайной выбранной карты */
         .map-card.highlight-random {
             border-color: #38bdf8 !important;
             box-shadow: 0 0 35px rgba(56, 189, 248, 0.45) !important;
@@ -376,8 +369,8 @@
             top: 44px;
             left: 12px;
             z-index: 2;
-            background: rgba(56, 189, 248, 0.25);
-            border: 1px solid rgba(56, 189, 248, 0.55);
+            background: rgba(56, 189, 248, 0.28);
+            border: 1px solid rgba(56, 189, 248, 0.6);
             color: #7dd3fc;
             padding: 2px 8px;
             border-radius: 6px;
@@ -466,7 +459,6 @@
             font-weight: 900;
         }
 
-        /* Плавающая кнопка Наверх */
         .scroll-top-btn {
             position: fixed;
             bottom: 24px;
@@ -530,7 +522,6 @@
             </div>
         </header>
 
-        <!-- Прогресс по тирам (кликабельный) -->
         <section class="tier-progress-panel glass-panel" id="tier-progress-panel"></section>
 
         <div class="toast glass-panel" id="toast-msg">
@@ -542,6 +533,7 @@
             <div class="controls-row">
                 <div class="filter-group">
                     <button class="filter-btn active" data-filter="all">Все карты</button>
+                    <button class="filter-btn" data-filter="new" id="new-filter-btn">🆕 Новые (0)</button>
                     <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
                     <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
                     <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
@@ -586,6 +578,7 @@
     <script>
         const STORAGE_PROGRESS_KEY = 'cs_kz_manual_progress_v1';
         const STORAGE_MAPS_KEY = 'cs_kz_cached_maps_v1';
+        const STORAGE_NEW_KEY = 'cs_kz_newly_added_v1';
 
         let allMaps = [];
         let userProgress = {};
@@ -598,17 +591,25 @@
             toast.classList.add('show');
         }
 
-        function loadUserProgress() {
+        function loadSavedState() {
             try {
-                const raw = localStorage.getItem(STORAGE_PROGRESS_KEY);
-                if (raw) userProgress = JSON.parse(raw);
-            } catch (e) {
-                userProgress = {};
-            }
+                const rawProg = localStorage.getItem(STORAGE_PROGRESS_KEY);
+                if (rawProg) userProgress = JSON.parse(rawProg);
+            } catch (e) { userProgress = {}; }
+
+            try {
+                const rawNew = localStorage.getItem(STORAGE_NEW_KEY);
+                if (rawNew) newlyAddedSet = new Set(JSON.parse(rawNew));
+            } catch (e) { newlyAddedSet = new Set(); }
         }
 
         function saveUserProgress() {
             localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(userProgress));
+        }
+
+        function saveNewSet() {
+            localStorage.setItem(STORAGE_NEW_KEY, JSON.stringify([...newlyAddedSet]));
+            document.getElementById('new-filter-btn').textContent = `🆕 Новые (${newlyAddedSet.size})`;
         }
 
         function getMapFlags(mapName) {
@@ -671,8 +672,8 @@
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-completed').textContent = `${completed} (${total ? Math.round(completed / total * 100) : 0}%)`;
             document.getElementById('stat-top100').textContent = top100;
+            document.getElementById('new-filter-btn').textContent = `🆕 Новые (${newlyAddedSet.size})`;
 
-            // Отрисовка прогресс-баров по тирам
             const panel = document.getElementById('tier-progress-panel');
             const selectedTier = document.getElementById('tier-filter').value;
             panel.innerHTML = '';
@@ -714,9 +715,12 @@
 
             let filtered = allMaps.filter(map => {
                 const status = getMapStatus(map.name);
-                const matchesStatus = currentStatusFilter === 'all' ||
-                                      (currentStatusFilter === 'completed' && (status === 'completed' || status === 'top100')) ||
-                                      (currentStatusFilter === status);
+                let matchesStatus = false;
+                if (currentStatusFilter === 'all') matchesStatus = true;
+                else if (currentStatusFilter === 'new') matchesStatus = newlyAddedSet.has(map.name);
+                else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100');
+                else matchesStatus = (currentStatusFilter === status);
+
                 const matchesSearch = map.name.toLowerCase().includes(searchQuery);
                 const matchesTier = selectedTier === 'all' || String(map.tier) === selectedTier;
 
@@ -788,14 +792,12 @@
             });
         }
 
-        // Делегирование кликов по галочкам
         document.getElementById('maps-grid').addEventListener('click', (e) => {
             const btn = e.target.closest('.check-btn');
             if (!btn) return;
             toggleFlag(btn.dataset.map, btn.dataset.type);
         });
 
-        // Фильтры статуса
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -812,7 +814,6 @@
         });
         document.getElementById('sort-select').addEventListener('change', renderMaps);
 
-        // Сброс всех фильтров
         document.getElementById('reset-filters-btn').addEventListener('click', () => {
             currentStatusFilter = 'all';
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -824,7 +825,6 @@
             renderMaps();
         });
 
-        // Кнопка «Случайная карта» (выбирает случайную из текущего фильтра, отдавая приоритет непройденным)
         document.getElementById('random-btn').addEventListener('click', () => {
             const currentList = getFilteredAndSortedMaps();
             if (currentList.length === 0) {
@@ -845,7 +845,6 @@
             }
         });
 
-        // Кнопка «Наверх»
         const scrollTopBtn = document.getElementById('scroll-top-btn');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 450) {
@@ -858,7 +857,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Кнопка «Обновить»: поиск и добавление новых карт
         async function refreshMapsList(isManualClick = false) {
             const btn = document.getElementById('refresh-btn');
             if (isManualClick) {
@@ -933,6 +931,7 @@
                     allMaps = [...newItems, ...keptOld];
                 }
 
+                saveNewSet();
                 localStorage.setItem(STORAGE_MAPS_KEY, JSON.stringify(allMaps));
                 document.getElementById('last-updated').textContent = `Карт в базе: ${allMaps.length} • Обновлено: ${updatedText}`;
                 updateStats();
@@ -957,7 +956,6 @@
 
         document.getElementById('refresh-btn').addEventListener('click', () => refreshMapsList(true));
 
-        // Экспорт и импорт отметок в JSON
         document.getElementById('export-btn').addEventListener('click', () => {
             const blob = new Blob([JSON.stringify(userProgress, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -993,7 +991,7 @@
             reader.readAsText(file);
         });
 
-        loadUserProgress();
+        loadSavedState();
         try {
             const cached = localStorage.getItem(STORAGE_MAPS_KEY);
             if (cached) {
