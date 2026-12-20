@@ -6,6 +6,7 @@ from curl_cffi import requests
 
 BASE_URL = "https://cybershoke.net"
 API_LIST_URL = BASE_URL + "/api/api/v2/leaderboard/data"
+API_MAP_URL = BASE_URL + "/api/api/v2/leaderboard/map"
 API_MAIN_URL = BASE_URL + "/api/api/v2/main/data"
 IMG_PREFIX = "https://cloud." + "cybershoke.net" + "/img/maps/2/"
 
@@ -17,7 +18,15 @@ HEADERS = {
     "Referer": BASE_URL + "/ru/cs2/leaderboard/kz/maps",
 }
 
-# Ловим любые KZ-карты (kz_, bkz_, skz_, vnl_, kzpro_, xc_, kzr_ и т.д.)
+# Ручные уточнения тиров для самых свежих релизов (пока их нет в общем лидерборде)
+TIER_OVERRIDES = {
+    "bkz_goldbhop": 2,
+    "kz_azure": 4,
+    "kz_forgotten": 4,
+    "kz_mjs_tumoraxith": 8,
+    "kz_mjs_pestiaxith": 9,
+}
+
 KZ_MAP_PATTERN = re.compile(r"^(?:kz|bkz|skz|vnl|kzpro|xc|kzr|kz_)[a-z0-9_-]+$", re.IGNORECASE)
 
 def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
@@ -30,7 +39,6 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
                 if m:
                     current_tier = int(m.group(1))
 
-        # Проверяем все строковые значения в словаре на совпадение с именем KZ-карты
         for k, v in node.items():
             if isinstance(v, str):
                 candidate = v.strip()
@@ -55,25 +63,44 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
             else:
                 extract_kz_maps_from_tree(item, found_dict, current_tier)
 
+def fetch_single_map_tier(session, map_name):
+    """Пробует получить точный тир со страницы конкретной карты."""
+    try:
+        resp = session.post(
+            API_MAP_URL,
+            headers=HEADERS,
+            json={"map": map_name, "mode": 18, "id_games": "2"},
+            timeout=15
+        )
+        if resp.status_code == 200:
+            raw = resp.json()
+            data_block = raw.get("data") if isinstance(raw.get("data"), dict) else raw
+            map_obj = data_block.get("map")
+            if isinstance(map_obj, dict) and map_obj.get("tier"):
+                return int(map_obj["tier"])
+    except Exception:
+        pass
+    return None
+
 def main():
     session = requests.Session(impersonate="chrome131")
-    maps_dict = {}  # { "map_name": tier }
+    server_maps = {}
+    lb_maps = {}
 
-    # 1. Сначала загружаем общий каталог серверов main/data (примерные тиры групп)
-    print("1. Проверяем общий список серверов (main/data) на наличие новинок...")
+    # 1. Загружаем общий каталог серверов main/data
+    print("1. Проверяем общий список серверов (main/data)...")
     try:
         resp_main = session.get(API_MAIN_URL, headers=HEADERS, timeout=30)
         if resp_main.status_code == 200:
-            main_json = resp_main.json()
-            extract_kz_maps_from_tree(main_json, maps_dict)
-            print(f"   Из каталога серверов найдено KZ-карт: {len(maps_dict)}")
+            extract_kz_maps_from_tree(resp_main.json(), server_maps)
+            print(f"   Из каталога серверов найдено KZ-карт: {len(server_maps)}")
     except Exception as e:
         print("   Предупреждение при проверке main/data:", e)
 
     time.sleep(1)
 
-    # 2. Загружаем карты из API лидерборда (точные тиры 1-9 перезаписывают примерные!)
-    print("2. Загружаем точные тиры и карты из лидерборда KZ...")
+    # 2. Загружаем точные тиры из лидерборда KZ
+    print("2. Загружаем точные тиры из лидерборда KZ...")
     payload = {
         "category": None,
         "id_games": "2",
@@ -93,16 +120,31 @@ def main():
     
     for item in raw_lb_list:
         m_name = item.get("map")
-        if m_name:
-            # Точный тир из лидерборда всегда в приоритете
-            maps_dict[m_name] = int(item.get("tier") or maps_dict.get(m_name) or 1)
-    print(f"   Из лидерборда обработано карт: {len(raw_lb_list)}, всего уникальных: {len(maps_dict)}")
+        if m_name and item.get("tier"):
+            lb_maps[m_name] = int(item["tier"])
+    print(f"   Из лидерборда получено карт с точным тиром: {len(lb_maps)}")
 
-    if not maps_dict:
+    # 3. Объединяем и для новых карт (которых ещё нет в lb_maps) пробуем узнать точный тир точечно
+    final_maps = dict(lb_maps)
+    for m_name, approx_tier in server_maps.items():
+        if m_name not in final_maps:
+            if m_name in TIER_OVERRIDES:
+                final_maps[m_name] = TIER_OVERRIDES[m_name]
+            else:
+                exact_tier = fetch_single_map_tier(session, m_name)
+                final_maps[m_name] = exact_tier if exact_tier else approx_tier
+                time.sleep(0.5)
+
+    # Применяем ручные переопределения поверх всего, если в лидерборде ещё не обновилось
+    for m_name, override_tier in TIER_OVERRIDES.items():
+        if m_name in final_maps and m_name not in lb_maps:
+            final_maps[m_name] = override_tier
+
+    if not final_maps:
         raise RuntimeError("Не удалось загрузить список карт!")
 
     results = []
-    for map_name, tier in maps_dict.items():
+    for map_name, tier in final_maps.items():
         results.append({
             "name": map_name,
             "tier": tier,
