@@ -181,9 +181,22 @@
         .tier-prog-head {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             font-size: 0.78rem;
             font-weight: 700;
             margin-bottom: 6px;
+        }
+
+        .tier-prog-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tier-prog-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
         }
 
         .tier-prog-counts {
@@ -317,14 +330,14 @@
             background: linear-gradient(135deg, #111218, #09090d);
         }
 
-        .card-image-wrap img {
+        .card-image-wrap img.map-bg {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.4s ease;
         }
 
-        .map-card:hover .card-image-wrap img { transform: scale(1.06); }
+        .map-card:hover .card-image-wrap img.map-bg { transform: scale(1.06); }
 
         .card-image-wrap::after {
             content: '';
@@ -333,28 +346,40 @@
             background: linear-gradient(to top, rgba(5, 5, 7, 0.96) 0%, transparent 65%);
         }
 
+        /* Бейдж тира с оригинальной иконкой */
         .tier-badge {
             position: absolute;
-            top: 12px;
-            left: 12px;
+            top: 10px;
+            left: 10px;
             z-index: 2;
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 4px 10px;
-            border-radius: 8px;
+            padding: 3px 9px;
+            border-radius: 9px;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+        }
+
+        .tier-svg-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
         }
 
         .status-badge {
             position: absolute;
-            top: 12px;
-            right: 12px;
+            top: 10px;
+            right: 10px;
             z-index: 2;
-            padding: 4px 10px;
-            border-radius: 8px;
+            padding: 5px 10px;
+            border-radius: 9px;
             font-size: 0.75rem;
             font-weight: 700;
             backdrop-filter: blur(8px);
@@ -362,12 +387,12 @@
 
         .status-badge.top100 { background: rgba(250, 204, 21, 0.2); border: 1px solid var(--gold-border); color: var(--gold-text); }
         .status-badge.completed { background: rgba(52, 211, 153, 0.2); border: 1px solid var(--green-border); color: var(--green-text); }
-        .status-badge.uncompleted { background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
+        .status-badge.uncompleted { background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
 
         .new-badge {
             position: absolute;
             top: 44px;
-            left: 12px;
+            left: 10px;
             z-index: 2;
             background: rgba(56, 189, 248, 0.28);
             border: 1px solid rgba(56, 189, 248, 0.6);
@@ -579,11 +604,17 @@
         const STORAGE_PROGRESS_KEY = 'cs_kz_manual_progress_v1';
         const STORAGE_MAPS_KEY = 'cs_kz_cached_maps_v1';
         const STORAGE_NEW_KEY = 'cs_kz_newly_added_v1';
+        const TIER_ICON_BASE = 'https://cloud.' + 'cybershoke.net' + '/pages/leaderboard/tiers/';
 
         let allMaps = [];
         let userProgress = {};
         let newlyAddedSet = new Set();
         let currentStatusFilter = 'all';
+
+        function getTierIconUrl(tier) {
+            const t = Math.min(9, Math.max(1, Number(tier) || 1));
+            return TIER_ICON_BASE + t + '.svg';
+        }
 
         function showToast(htmlText) {
             const toast = document.getElementById('toast-msg');
@@ -690,7 +721,10 @@
                 item.title = `Нажми, чтобы показать только Tier ${t}`;
                 item.innerHTML = `
                     <div class="tier-prog-head">
-                        <span>T${t}</span>
+                        <span class="tier-prog-title">
+                            <span>TIER</span>
+                            <img class="tier-prog-icon" src="${getTierIconUrl(t)}" alt="${t}" onerror="this.outerHTML='<span>${t}</span>'">
+                        </span>
                         <span class="tier-prog-counts">${st.completed}/${st.total} (👑${st.top100})</span>
                     </div>
                     <div class="progress-track">
@@ -771,10 +805,13 @@
                 card.id = 'card-' + map.name;
                 card.innerHTML = `
                     <div class="card-image-wrap">
-                        <span class="tier-badge">TIER ${map.tier}</span>
+                        <span class="tier-badge">
+                            <span>TIER</span>
+                            <img class="tier-svg-icon" src="${getTierIconUrl(map.tier)}" alt="Tier ${map.tier}" onerror="this.outerHTML='<span>${map.tier}</span>'">
+                        </span>
                         ${isNewHtml}
                         <span class="status-badge ${status}">${badgeText}</span>
-                        <img src="${map.image}" alt="${map.name}" loading="lazy" onerror="this.style.display='none'">
+                        <img class="map-bg" src="${map.image}" alt="${map.name}" loading="lazy" onerror="this.style.display='none'">
                         <a class="map-title" href="${mapUrl}" target="_blank" rel="noopener noreferrer">${map.name}</a>
                     </div>
                     <div class="card-checks">
