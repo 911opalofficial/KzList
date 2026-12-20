@@ -29,13 +29,15 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            padding: 2rem 1rem;
+            padding: 2rem 1rem 4rem;
         }
 
         .ambient-light {
@@ -62,7 +64,7 @@
 
         header {
             padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -111,13 +113,13 @@
         }
 
         .btn-action {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             color: #fff;
-            padding: 0.65rem 1.1rem;
+            padding: 0.62rem 1.05rem;
             border-radius: 13px;
             cursor: pointer;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
@@ -126,22 +128,18 @@
         }
 
         .btn-action:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.16);
             border-color: rgba(255, 255, 255, 0.35);
             transform: translateY(-1px);
         }
 
-        .btn-action:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            transform: none;
-        }
+        .btn-action:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
         .btn-secondary {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            padding: 0.65rem 0.9rem;
+            padding: 0.62rem 0.9rem;
             border-radius: 13px;
             cursor: pointer;
             font-size: 0.82rem;
@@ -153,10 +151,73 @@
             color: #fff;
         }
 
+        /* Прогресс по тирам */
+        .tier-progress-panel {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tier-prog-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.55rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tier-prog-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .tier-prog-item.active-tier {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .tier-prog-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .tier-prog-counts {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .progress-track {
+            height: 5px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .progress-fill-top100 {
+            height: 100%;
+            background: #eab308;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill-completed {
+            height: 100%;
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+
         .toast {
             display: none;
             padding: 0.85rem 1.25rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             border-radius: 14px;
             background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.35);
@@ -167,14 +228,19 @@
             gap: 1rem;
         }
         .toast.show { display: flex; }
-        .toast a { color: #fff; font-weight: 600; text-decoration: underline; }
 
         .controls {
             padding: 1rem 1.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .controls-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
             justify-content: space-between;
             align-items: center;
         }
@@ -185,32 +251,37 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            padding: 0.55rem 1rem;
+            padding: 0.52rem 0.95rem;
             border-radius: 12px;
             cursor: pointer;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             transition: all 0.2s ease;
         }
 
         button.filter-btn:hover { background: var(--glass-hover); color: #fff; }
-        button.filter-btn.active { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; }
+        button.filter-btn.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; }
 
-        .search-box { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .search-box { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
 
         input[type="text"], select {
-            background: rgba(15, 15, 20, 0.75);
+            background: rgba(15, 15, 20, 0.78);
             border: 1px solid var(--glass-border);
             color: #fff;
-            padding: 0.55rem 1rem;
+            padding: 0.52rem 0.95rem;
             border-radius: 12px;
             outline: none;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             backdrop-filter: blur(10px);
         }
 
         select { cursor: pointer; }
         input[type="text"]:focus, select:focus { border-color: rgba(255, 255, 255, 0.35); }
         select option { background: #111116; color: #f3f4f6; }
+
+        .shown-counter {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
 
         .maps-grid {
             display: grid;
@@ -236,6 +307,14 @@
         .map-card.completed { border-color: var(--green-border); box-shadow: 0 8px 25px var(--green-glow); }
         .map-card.uncompleted { opacity: 0.78; }
         .map-card.uncompleted:hover { opacity: 1; }
+
+        /* Подсветка случайной выбранной карты */
+        .map-card.highlight-random {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.45) !important;
+            opacity: 1 !important;
+            transform: scale(1.02);
+        }
 
         .card-image-wrap {
             position: relative;
@@ -324,7 +403,6 @@
         }
         .map-title:hover { text-decoration: underline; }
 
-        /* Блок ручных галочек */
         .card-checks {
             padding: 0.85rem 1rem;
             display: grid;
@@ -350,10 +428,7 @@
             transition: all 0.18s ease;
         }
 
-        .check-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff;
-        }
+        .check-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
         .check-box-icon {
             width: 16px;
@@ -367,7 +442,6 @@
             transition: all 0.18s ease;
         }
 
-        /* Активная галочка Пройдена */
         .check-btn.is-completed.checked {
             background: rgba(52, 211, 153, 0.15);
             border-color: var(--green-border);
@@ -380,7 +454,6 @@
             font-weight: 900;
         }
 
-        /* Активная галочка Топ-100 */
         .check-btn.is-top100.checked {
             background: rgba(250, 204, 21, 0.16);
             border-color: var(--gold-border);
@@ -392,6 +465,30 @@
             color: #050507;
             font-weight: 900;
         }
+
+        /* Плавающая кнопка Наверх */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(20, 20, 28, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            transition: all 0.2s ease;
+        }
+        .scroll-top-btn:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+        .scroll-top-btn.visible { display: flex; }
     </style>
 </head>
 <body>
@@ -425,6 +522,7 @@
 
                 <div class="action-buttons">
                     <button class="btn-action" id="refresh-btn">🔄 Обновить</button>
+                    <button class="btn-action" id="random-btn" title="Выбрать случайную карту из текущего списка">🎲 Случайная</button>
                     <button class="btn-secondary" id="export-btn" title="Скачать файл с твоими отметками">💾 Экспорт</button>
                     <button class="btn-secondary" id="import-btn" title="Загрузить файл с отметками">📂 Импорт</button>
                     <input type="file" id="import-file" accept=".json" style="display: none;">
@@ -432,53 +530,65 @@
             </div>
         </header>
 
+        <!-- Прогресс по тирам (кликабельный) -->
+        <section class="tier-progress-panel glass-panel" id="tier-progress-panel"></section>
+
         <div class="toast glass-panel" id="toast-msg">
             <span id="toast-text"></span>
             <button class="btn-secondary" onclick="document.getElementById('toast-msg').classList.remove('show')">Закрыть</button>
         </div>
 
         <section class="controls glass-panel">
-            <div class="filter-group">
-                <button class="filter-btn active" data-filter="all">Все карты</button>
-                <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
-                <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
-                <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
-            </div>
+            <div class="controls-row">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Все карты</button>
+                    <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
+                    <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
+                    <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
+                </div>
 
-            <div class="search-box">
-                <select id="sort-select">
-                    <option value="default">Сортировка: По умолчанию</option>
-                    <option value="tier-asc">Тир: Сначала лёгкие (1 → 9)</option>
-                    <option value="tier-desc">Тир: Сначала сложные (9 → 1)</option>
-                    <option value="name-asc">Название: А → Я (A–Z)</option>
-                </select>
+                <div class="search-box">
+                    <select id="sort-select" title="Сортировка">
+                        <option value="default">Сортировка: По умолчанию</option>
+                        <option value="status-top100">Статус: Сначала Топ-100</option>
+                        <option value="status-uncompleted">Статус: Сначала не пройденные</option>
+                        <option value="status-completed">Статус: Сначала пройденные</option>
+                        <option value="tier-asc">Тир: Сначала лёгкие (1 → 9)</option>
+                        <option value="tier-desc">Тир: Сначала сложные (9 → 1)</option>
+                        <option value="name-asc">Название: A → Z</option>
+                        <option value="name-desc">Название: Z → A</option>
+                    </select>
 
-                <select id="tier-filter">
-                    <option value="all">Все тиры</option>
-                    <option value="1">Tier 1</option>
-                    <option value="2">Tier 2</option>
-                    <option value="3">Tier 3</option>
-                    <option value="4">Tier 4</option>
-                    <option value="5">Tier 5</option>
-                    <option value="6">Tier 6</option>
-                    <option value="7">Tier 7</option>
-                    <option value="8">Tier 8</option>
-                    <option value="9">Tier 9</option>
-                </select>
+                    <select id="tier-filter">
+                        <option value="all">Все тиры</option>
+                        <option value="1">Tier 1</option>
+                        <option value="2">Tier 2</option>
+                        <option value="3">Tier 3</option>
+                        <option value="4">Tier 4</option>
+                        <option value="5">Tier 5</option>
+                        <option value="6">Tier 6</option>
+                        <option value="7">Tier 7</option>
+                        <option value="8">Tier 8</option>
+                        <option value="9">Tier 9</option>
+                    </select>
 
-                <input type="text" id="search-input" placeholder="Поиск карты...">
+                    <input type="text" id="search-input" placeholder="Поиск карты...">
+                    <button class="btn-secondary" id="reset-filters-btn" title="Сбросить все фильтры">✖ Сброс</button>
+                </div>
             </div>
         </section>
 
         <main class="maps-grid" id="maps-grid"></main>
     </div>
 
+    <button class="scroll-top-btn" id="scroll-top-btn" title="Наверх">⬆️</button>
+
     <script>
         const STORAGE_PROGRESS_KEY = 'cs_kz_manual_progress_v1';
         const STORAGE_MAPS_KEY = 'cs_kz_cached_maps_v1';
 
         let allMaps = [];
-        let userProgress = {}; // { "kz_name": { completed: true, top100: false } }
+        let userProgress = {};
         let newlyAddedSet = new Set();
         let currentStatusFilter = 'all';
 
@@ -511,11 +621,9 @@
 
             if (flagType === 'top100') {
                 updated.top100 = !current.top100;
-                // Если карта в Топ-100, она автоматически считается пройденной
                 if (updated.top100) updated.completed = true;
             } else if (flagType === 'completed') {
                 updated.completed = !current.completed;
-                // Если сняли галочку «Пройдена», снимаем и «Топ-100»
                 if (!updated.completed) updated.top100 = false;
             }
 
@@ -542,24 +650,67 @@
             let completed = 0;
             let top100 = 0;
 
+            const tierStats = {};
+            for (let t = 1; t <= 9; t++) {
+                tierStats[t] = { total: 0, completed: 0, top100: 0 };
+            }
+
             allMaps.forEach(m => {
                 const flags = getMapFlags(m.name);
                 if (flags.completed) completed++;
                 if (flags.top100) top100++;
+
+                const t = Number(m.tier) || 1;
+                if (tierStats[t]) {
+                    tierStats[t].total++;
+                    if (flags.completed) tierStats[t].completed++;
+                    if (flags.top100) tierStats[t].top100++;
+                }
             });
 
             document.getElementById('stat-total').textContent = total;
-            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-completed').textContent = `${completed} (${total ? Math.round(completed / total * 100) : 0}%)`;
             document.getElementById('stat-top100').textContent = top100;
+
+            // Отрисовка прогресс-баров по тирам
+            const panel = document.getElementById('tier-progress-panel');
+            const selectedTier = document.getElementById('tier-filter').value;
+            panel.innerHTML = '';
+
+            for (let t = 1; t <= 9; t++) {
+                const st = tierStats[t];
+                if (st.total === 0) continue;
+
+                const topPct = (st.top100 / st.total) * 100;
+                const onlyCompPct = ((st.completed - st.top100) / st.total) * 100;
+
+                const item = document.createElement('div');
+                item.className = `tier-prog-item ${selectedTier === String(t) ? 'active-tier' : ''}`;
+                item.title = `Нажми, чтобы показать только Tier ${t}`;
+                item.innerHTML = `
+                    <div class="tier-prog-head">
+                        <span>T${t}</span>
+                        <span class="tier-prog-counts">${st.completed}/${st.total} (👑${st.top100})</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill-top100" style="width: ${topPct}%"></div>
+                        <div class="progress-fill-completed" style="width: ${onlyCompPct}%"></div>
+                    </div>
+                `;
+                item.addEventListener('click', () => {
+                    const tierSelect = document.getElementById('tier-filter');
+                    tierSelect.value = (tierSelect.value === String(t)) ? 'all' : String(t);
+                    updateStats();
+                    renderMaps();
+                });
+                panel.appendChild(item);
+            }
         }
 
-        function renderMaps() {
-            const grid = document.getElementById('maps-grid');
+        function getFilteredAndSortedMaps() {
             const searchQuery = document.getElementById('search-input').value.toLowerCase();
             const selectedTier = document.getElementById('tier-filter').value;
             const sortBy = document.getElementById('sort-select').value;
-
-            grid.innerHTML = '';
 
             let filtered = allMaps.filter(map => {
                 const status = getMapStatus(map.name);
@@ -572,13 +723,33 @@
                 return matchesStatus && matchesSearch && matchesTier;
             });
 
-            if (sortBy === 'tier-asc') {
+            if (sortBy === 'status-top100') {
+                const order = { top100: 1, completed: 2, uncompleted: 3 };
+                filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
+            } else if (sortBy === 'status-uncompleted') {
+                const order = { uncompleted: 1, completed: 2, top100: 3 };
+                filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
+            } else if (sortBy === 'status-completed') {
+                const order = { completed: 1, top100: 2, uncompleted: 3 };
+                filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
+            } else if (sortBy === 'tier-asc') {
                 filtered = [...filtered].sort((a, b) => (a.tier || 0) - (b.tier || 0));
             } else if (sortBy === 'tier-desc') {
                 filtered = [...filtered].sort((a, b) => (b.tier || 0) - (a.tier || 0));
             } else if (sortBy === 'name-asc') {
                 filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortBy === 'name-desc') {
+                filtered = [...filtered].sort((a, b) => b.name.localeCompare(a.name));
             }
+
+            return filtered;
+        }
+
+        function renderMaps() {
+            const grid = document.getElementById('maps-grid');
+            const filtered = getFilteredAndSortedMaps();
+
+            grid.innerHTML = '';
 
             filtered.forEach(map => {
                 const status = getMapStatus(map.name);
@@ -593,6 +764,7 @@
 
                 const card = document.createElement('div');
                 card.className = `map-card ${status}`;
+                card.id = 'card-' + map.name;
                 card.innerHTML = `
                     <div class="card-image-wrap">
                         <span class="tier-badge">TIER ${map.tier}</span>
@@ -634,8 +806,57 @@
         });
 
         document.getElementById('search-input').addEventListener('input', renderMaps);
-        document.getElementById('tier-filter').addEventListener('change', renderMaps);
+        document.getElementById('tier-filter').addEventListener('change', () => {
+            updateStats();
+            renderMaps();
+        });
         document.getElementById('sort-select').addEventListener('change', renderMaps);
+
+        // Сброс всех фильтров
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            currentStatusFilter = 'all';
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+            document.getElementById('sort-select').value = 'default';
+            document.getElementById('tier-filter').value = 'all';
+            document.getElementById('search-input').value = '';
+            updateStats();
+            renderMaps();
+        });
+
+        // Кнопка «Случайная карта» (выбирает случайную из текущего фильтра, отдавая приоритет непройденным)
+        document.getElementById('random-btn').addEventListener('click', () => {
+            const currentList = getFilteredAndSortedMaps();
+            if (currentList.length === 0) {
+                showToast('⚠️ В текущем фильтре нет карт для случайного выбора.');
+                return;
+            }
+            const uncompletedPool = currentList.filter(m => getMapStatus(m.name) === 'uncompleted');
+            const pool = (currentStatusFilter === 'all' && uncompletedPool.length > 0) ? uncompletedPool : currentList;
+
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            document.querySelectorAll('.highlight-random').forEach(el => el.classList.remove('highlight-random'));
+
+            const cardEl = document.getElementById('card-' + chosen.name);
+            if (cardEl) {
+                cardEl.classList.add('highlight-random');
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast(`🎲 Выпала карта: <b>${chosen.name}</b> (Tier ${chosen.tier})`);
+            }
+        });
+
+        // Кнопка «Наверх»
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 450) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
         // Кнопка «Обновить»: поиск и добавление новых карт
         async function refreshMapsList(isManualClick = false) {
@@ -649,7 +870,6 @@
             let fetchedMaps = null;
             let updatedText = '';
 
-            // 1. Сначала пробуем прямой запрос к API CYBERSHOKE из браузера
             try {
                 const apiUrl = 'https://cybershoke.net' + '/api/api/v2/leaderboard/data';
                 const directResp = await fetch(apiUrl, {
@@ -681,11 +901,8 @@
                         updatedText = new Date().toLocaleString('ru-RU') + ' (напрямую с CYBERSHOKE)';
                     }
                 }
-            } catch (e) {
-                // Если браузер заблокировал прямой CORS-запрос, переходим к загрузке data.json
-            }
+            } catch (e) {}
 
-            // 2. Если прямой запрос не прошёл, читаем свежий data.json с репозитория
             if (!fetchedMaps) {
                 try {
                     const localResp = await fetch('data.json?t=' + Date.now());
@@ -698,7 +915,6 @@
             }
 
             if (fetchedMaps && fetchedMaps.length > 0) {
-                // Сохраняем порядок старых карт, а новые добавляем в начало или конец с меткой NEW
                 const existingMapObj = new Map(allMaps.map(m => [m.name, m]));
                 const newItems = [];
 
@@ -710,7 +926,6 @@
                     existingMapObj.set(item.name, item);
                 });
 
-                // Если это первая загрузка — берём список как есть, если обновление — ставим новинки первыми
                 if (prevNames.size === 0) {
                     allMaps = fetchedMaps;
                 } else {
@@ -727,11 +942,11 @@
                     if (newItems.length > 0) {
                         showToast(`🎉 Найдено и добавлено новых карт: <b>${newItems.length}</b> (${newItems.map(i => i.name).join(', ')})!`);
                     } else {
-                        showToast(`✅ Список актуален (всего карт: <b>${allMaps.length}</b>). Новых карт на CYBERSHOKE пока не выходило. Если хочешь принудительно обновить базу на сервере — нажми <b>Run workflow</b> в разделе Actions твоего репозитория.`);
+                        showToast(`✅ Список актуален (всего карт: <b>${allMaps.length}</b>). Новых карт на CYBERSHOKE пока не выходило.`);
                     }
                 }
             } else if (isManualClick) {
-                showToast('⚠️ Не удалось загрузить список. Запусти <b>Run workflow</b> во вкладке Actions репозитория, чтобы создать файл data.json.');
+                showToast('⚠️ Не удалось загрузить список. Запусти <b>Run workflow</b> во вкладке Actions репозитория, чтобы обновить файл data.json.');
             }
 
             if (isManualClick) {
@@ -778,7 +993,6 @@
             reader.readAsText(file);
         });
 
-        // Инициализация при открытии страницы
         loadUserProgress();
         try {
             const cached = localStorage.getItem(STORAGE_MAPS_KEY);
