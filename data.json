@@ -1,5 +1,5 @@
 {
-  "updated_at": "21.12.2026 00:11 МСК",
+  "updated_at": "21.12.2026 00:28 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1112,14 +1112,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/bkz_goldbhop.jpg"
     },
     {
-      "name": "kz_forgotten",
-      "tier": 4,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_forgotten.jpg"
-    },
-    {
       "name": "kz_azure",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_azure.jpg"
+    },
+    {
+      "name": "kz_forgotten",
+      "tier": 4,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_forgotten.jpg"
     },
     {
       "name": "kz_mjs_pestiaxith",
