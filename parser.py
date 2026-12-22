@@ -54,25 +54,38 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
             else:
                 extract_kz_maps_from_tree(item, found_dict, current_tier)
 
-def find_tier_in_response(node):
-    """Рекурсивно достаёт точный tier (1-9) из ответа leaderboard/map."""
+def find_tier_in_response(node, target_map=None):
+    """Ищет tier строго в объекте самой карты, игнорируя таблицу рекордов игроков."""
     if isinstance(node, dict):
-        for key in ("tier", "map_tier"):
-            val = node.get(key)
-            if val is not None:
-                try:
-                    t_int = int(val)
-                    if 1 <= t_int <= 9:
-                        return t_int
-                except Exception:
-                    pass
-        for v in node.values():
-            res = find_tier_in_response(v)
+        # 1. Если в словаре есть имя карты и поле tier — это точно объект самой карты
+        m_name = node.get("map") or node.get("name") or node.get("map_name")
+        if isinstance(m_name, str) and (target_map is None or m_name.lower() == target_map.lower()):
+            for key in ("tier", "map_tier"):
+                if node.get(key) is not None:
+                    try:
+                        t_int = int(node[key])
+                        if 1 <= t_int <= 9:
+                            return t_int
+                    except Exception:
+                        pass
+
+        # 2. Проверяем вложенный блок "map", если он является словарём
+        if isinstance(node.get("map"), dict):
+            res = find_tier_in_response(node["map"], target_map)
             if res is not None:
                 return res
+
+        # 3. Обходим остальные ключи, пропуская списки игроков (list, top, records, players)
+        for k, v in node.items():
+            if k in ("list", "top", "records", "players", "users", "history"):
+                continue
+            res = find_tier_in_response(v, target_map)
+            if res is not None:
+                return res
+
     elif isinstance(node, list):
         for item in node:
-            res = find_tier_in_response(item)
+            res = find_tier_in_response(item, target_map)
             if res is not None:
                 return res
     return None
@@ -87,7 +100,7 @@ def fetch_exact_map_tier(session, map_name):
             timeout=15
         )
         if resp.status_code == 200:
-            tier = find_tier_in_response(resp.json())
+            tier = find_tier_in_response(resp.json(), map_name)
             if tier:
                 print(f"   [API map] {map_name} -> Tier {tier}")
                 return tier
@@ -100,7 +113,7 @@ def main():
     server_maps = {}
     lb_maps = {}
 
-    # 1. Загружаем список серверов main/data, чтобы увидеть все свежие новинки
+    # 1. Загружаем список серверов main/data
     print("1. Проверяем список серверов (main/data)...")
     try:
         resp_main = session.get(API_MAIN_URL, headers=HEADERS, timeout=30)
