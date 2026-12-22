@@ -21,7 +21,6 @@ HEADERS = {
 KZ_MAP_PATTERN = re.compile(r"^(?:kz|bkz|skz|vnl|kzpro|xc|kzr|kz_)[a-z0-9_-]+$", re.IGNORECASE)
 
 def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
-    """Находит все KZ-карты в общем списке серверов main/data."""
     if isinstance(node, dict):
         for key in ("name", "title", "category", "group", "label", "mode_name"):
             val = node.get(key)
@@ -54,44 +53,30 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
             else:
                 extract_kz_maps_from_tree(item, found_dict, current_tier)
 
-def find_tier_in_response(node, target_map=None):
-    """Ищет tier строго в объекте самой карты, игнорируя таблицу рекордов игроков."""
-    if isinstance(node, dict):
-        # 1. Если в словаре есть имя карты и поле tier — это точно объект самой карты
-        m_name = node.get("map") or node.get("name") or node.get("map_name")
-        if isinstance(m_name, str) and (target_map is None or m_name.lower() == target_map.lower()):
-            for key in ("tier", "map_tier"):
-                if node.get(key) is not None:
-                    try:
-                        t_int = int(node[key])
-                        if 1 <= t_int <= 9:
-                            return t_int
-                    except Exception:
-                        pass
+def extract_tier_from_map_api(raw_json):
+    """Ищет тир карты в ответе leaderboard/map, игнорируя списки рекордов."""
+    if not isinstance(raw_json, dict):
+        return None
+    root = raw_json.get("data") if isinstance(raw_json.get("data"), dict) else raw_json
 
-        # 2. Проверяем вложенный блок "map", если он является словарём
-        if isinstance(node.get("map"), dict):
-            res = find_tier_in_response(node["map"], target_map)
-            if res is not None:
-                return res
+    # Проверяем прямые ключи тира в корне ответа и во вложенных объектах карты
+    candidates = [root]
+    for sub_key in ("map", "map_info", "info", "stats", "meta"):
+        if isinstance(root.get(sub_key), dict):
+            candidates.append(root[sub_key])
 
-        # 3. Обходим остальные ключи, пропуская списки игроков (list, top, records, players)
-        for k, v in node.items():
-            if k in ("list", "top", "records", "players", "users", "history"):
-                continue
-            res = find_tier_in_response(v, target_map)
-            if res is not None:
-                return res
-
-    elif isinstance(node, list):
-        for item in node:
-            res = find_tier_in_response(item, target_map)
-            if res is not None:
-                return res
+    for obj in candidates:
+        for k, v in obj.items():
+            if "tier" in str(k).lower() and v is not None:
+                try:
+                    t_int = int(v)
+                    if 1 <= t_int <= 9:
+                        return t_int
+                except Exception:
+                    pass
     return None
 
-def fetch_exact_map_tier(session, map_name):
-    """Точный запрос со страницы карты: {"map": map_name, "mode": 18}."""
+def fetch_exact_map_tier(session, map_name, debug=False):
     try:
         resp = session.post(
             API_MAP_URL,
@@ -100,7 +85,13 @@ def fetch_exact_map_tier(session, map_name):
             timeout=15
         )
         if resp.status_code == 200:
-            tier = find_tier_in_response(resp.json(), map_name)
+            raw = resp.json()
+            if debug:
+                # Выводим ключи и значения верхнего уровня без длинного списка игроков
+                root = raw.get("data") if isinstance(raw.get("data"), dict) else raw
+                clean_preview = {k: v for k, v in root.items() if not isinstance(v, list)}
+                print(f"   [DEBUG {map_name}] Ответ сервера: {json.dumps(clean_preview, ensure_ascii=False)[:400]}")
+            tier = extract_tier_from_map_api(raw)
             if tier:
                 print(f"   [API map] {map_name} -> Tier {tier}")
                 return tier
@@ -113,7 +104,6 @@ def main():
     server_maps = {}
     lb_maps = {}
 
-    # 1. Загружаем список серверов main/data
     print("1. Проверяем список серверов (main/data)...")
     try:
         resp_main = session.get(API_MAIN_URL, headers=HEADERS, timeout=30)
@@ -125,7 +115,6 @@ def main():
 
     time.sleep(1)
 
-    # 2. Загружаем основной список лидерборда KZ
     print("2. Загружаем основной список лидерборда (leaderboard/data)...")
     payload = {
         "category": None,
@@ -150,13 +139,12 @@ def main():
             lb_maps[m_name] = int(item["tier"])
     print(f"   Из лидерборда получено карт с точным тиром: {len(lb_maps)}")
 
-    # 3. Для всех новинок вне общего лидерборда запрашиваем {"map": name, "mode": 18}
     final_maps = dict(lb_maps)
     new_maps = [m for m in server_maps if m not in final_maps]
     print(f"3. Новых карт вне общего лидерборда: {len(new_maps)}")
 
     for m_name in new_maps:
-        exact_tier = fetch_exact_map_tier(session, m_name)
+        exact_tier = fetch_exact_map_tier(session, m_name, debug=(m_name == "bkz_fapzor"))
         final_maps[m_name] = exact_tier if exact_tier else server_maps[m_name]
         time.sleep(0.5)
 
