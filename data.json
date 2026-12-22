@@ -1,5 +1,5 @@
 {
-  "updated_at": "21.12.2026 22:03 МСК",
+  "updated_at": "22.12.2026 04:29 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1125,6 +1125,11 @@
       "name": "kz_mjs_tumoraxith",
       "tier": 8,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
+    },
+    {
+      "name": "kz_mjs_pestiaxith",
+      "tier": 9,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_pestiaxith.jpg"
     }
   ]
 }
