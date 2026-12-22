@@ -55,7 +55,7 @@
         .light-2 { width: 600px; height: 600px; background: rgba(234, 179, 8, 0.08); bottom: -150px; right: -100px; }
         .light-3 { width: 420px; height: 420px; background: rgba(16, 185, 129, 0.08); top: 45%; left: 45%; }
 
-        .container { max-width: 1340px; margin: 0 auto; }
+        .container { max-width: 1380px; margin: 0 auto; }
 
         .glass-panel {
             background: var(--glass-bg);
@@ -296,6 +296,39 @@
             color: #fff;
         }
 
+        /* Переключатель размера карточек */
+        .size-switcher {
+            display: inline-flex;
+            background: rgba(15, 15, 20, 0.78);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .size-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.38rem 0.75rem;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.18s ease;
+        }
+
+        .size-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .size-btn.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
         .search-box { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
 
         input[type="text"], select {
@@ -313,10 +346,12 @@
         input[type="text"]:focus, select:focus { border-color: rgba(255, 255, 255, 0.35); }
         select option { background: #111116; color: #f3f4f6; }
 
+        /* Сетка карточек: Большие (по умолчанию) */
         .maps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
             gap: 1.4rem;
+            transition: gap 0.2s ease;
         }
 
         .map-card {
@@ -468,6 +503,7 @@
             cursor: pointer;
             user-select: none;
             transition: all 0.18s ease;
+            white-space: nowrap;
         }
 
         .check-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
@@ -481,6 +517,7 @@
             align-items: center;
             justify-content: center;
             font-size: 11px;
+            flex-shrink: 0;
             transition: all 0.18s ease;
         }
 
@@ -506,6 +543,114 @@
             border-color: #eab308;
             color: #050507;
             font-weight: 900;
+        }
+
+        /* =========================================
+           РЕЖИМ 2: СРЕДНИЕ КАРТОЧКИ (size-medium)
+           ========================================= */
+        .maps-grid.size-medium {
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 1rem;
+        }
+        .maps-grid.size-medium .map-card { border-radius: 15px; }
+        .maps-grid.size-medium .card-image-wrap { height: 120px; }
+        .maps-grid.size-medium .tier-badge {
+            top: 8px;
+            left: 8px;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            gap: 4px;
+            border-radius: 7px;
+        }
+        .maps-grid.size-medium .tier-svg-icon { width: 16px; height: 16px; }
+        .maps-grid.size-medium .status-badge {
+            top: 8px;
+            right: 8px;
+            padding: 3px 7px;
+            font-size: 0.68rem;
+            border-radius: 7px;
+        }
+        .maps-grid.size-medium .new-badge {
+            top: 36px;
+            left: 8px;
+            font-size: 0.62rem;
+            padding: 1px 6px;
+        }
+        .maps-grid.size-medium .map-title {
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
+            font-size: 0.94rem;
+        }
+        .maps-grid.size-medium .card-checks {
+            padding: 0.6rem 0.7rem;
+            gap: 0.45rem;
+        }
+        .maps-grid.size-medium .check-btn {
+            padding: 0.4rem 0.45rem;
+            font-size: 0.75rem;
+            gap: 0.35rem;
+            border-radius: 8px;
+        }
+        .maps-grid.size-medium .check-box-icon {
+            width: 14px;
+            height: 14px;
+            font-size: 10px;
+        }
+
+        /* =========================================
+           РЕЖИМ 3: МЕЛКИЕ КАРТОЧКИ (size-small)
+           ========================================= */
+        .maps-grid.size-small {
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 0.75rem;
+        }
+        .maps-grid.size-small .map-card { border-radius: 13px; }
+        .maps-grid.size-small .card-image-wrap { height: 92px; }
+        .maps-grid.size-small .tier-badge {
+            top: 6px;
+            left: 6px;
+            padding: 2px 5px;
+            font-size: 0.64rem;
+            gap: 3px;
+            border-radius: 6px;
+        }
+        .maps-grid.size-small .tier-label-word { display: none; }
+        .maps-grid.size-small .tier-svg-icon { width: 15px; height: 15px; }
+        .maps-grid.size-small .status-badge {
+            top: 6px;
+            right: 6px;
+            padding: 2px 6px;
+            font-size: 0.62rem;
+            border-radius: 6px;
+        }
+        .maps-grid.size-small .new-badge {
+            top: 30px;
+            left: 6px;
+            font-size: 0.58rem;
+            padding: 1px 5px;
+        }
+        .maps-grid.size-small .map-title {
+            bottom: 6px;
+            left: 8px;
+            right: 8px;
+            font-size: 0.82rem;
+        }
+        .maps-grid.size-small .card-checks {
+            padding: 0.45rem 0.5rem;
+            gap: 0.35rem;
+        }
+        .maps-grid.size-small .check-btn {
+            padding: 0.32rem 0.3rem;
+            font-size: 0.68rem;
+            gap: 0.25rem;
+            border-radius: 7px;
+        }
+        .maps-grid.size-small .check-box-icon {
+            width: 12px;
+            height: 12px;
+            font-size: 9px;
+            border-radius: 4px;
         }
 
         .empty-state {
@@ -602,6 +747,13 @@
                 </div>
 
                 <div class="search-box">
+                    <!-- Переключатель размера карточек -->
+                    <div class="size-switcher" id="size-switcher" title="Размер карточек">
+                        <button class="size-btn" data-size="small">Мелкие</button>
+                        <button class="size-btn" data-size="medium">Средние</button>
+                        <button class="size-btn active" data-size="large">Большие</button>
+                    </div>
+
                     <select id="sort-select" title="Сортировка">
                         <option value="default">Сортировка: По умолчанию</option>
                         <option value="newest-first">🆕 Сначала новые</option>
@@ -642,13 +794,28 @@
     <script>
         const STORAGE_PROGRESS_KEY = 'cs_kz_manual_progress_v1';
         const STORAGE_MAPS_KEY = 'cs_kz_cached_maps_v1';
-        const STORAGE_NEW_KEY = 'cs_kz_newly_added_v2'; // { "kz_map": timestamp }
+        const STORAGE_NEW_KEY = 'cs_kz_newly_added_v2';
+        const STORAGE_SIZE_KEY = 'cs_kz_card_size_v1';
         const TIER_ICON_BASE = 'https://cloud.' + 'cybershoke.net' + '/pages/leaderboard/tiers/';
 
         let allMaps = [];
         let userProgress = {};
-        let newlyAddedMap = {}; // { "kz_name": 1797700000000 }
+        let newlyAddedMap = {};
         let currentStatusFilter = 'all';
+        let currentCardSize = 'large';
+
+        function applyCardSize(size) {
+            currentCardSize = ['small', 'medium', 'large'].includes(size) ? size : 'large';
+            const grid = document.getElementById('maps-grid');
+            grid.classList.remove('size-small', 'size-medium');
+            if (currentCardSize === 'small') grid.classList.add('size-small');
+            if (currentCardSize === 'medium') grid.classList.add('size-medium');
+
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.size === currentCardSize);
+            });
+            localStorage.setItem(STORAGE_SIZE_KEY, currentCardSize);
+        }
 
         function getTierIconUrl(tier) {
             const t = Math.min(9, Math.max(1, Number(tier) || 1));
@@ -678,6 +845,11 @@
                     }
                 }
             } catch (e) { newlyAddedMap = {}; }
+
+            try {
+                const savedSize = localStorage.getItem(STORAGE_SIZE_KEY);
+                if (savedSize) applyCardSize(savedSize);
+            } catch (e) {}
         }
 
         function saveUserProgress() {
@@ -896,7 +1068,7 @@
                 card.innerHTML = `
                     <div class="card-image-wrap">
                         <span class="tier-badge">
-                            <span>TIER</span>
+                            <span class="tier-label-word">TIER</span>
                             <img class="tier-svg-icon" src="${getTierIconUrl(map.tier)}" alt="Tier ${map.tier}" onerror="this.outerHTML='<span>${map.tier}</span>'">
                         </span>
                         ${isNewHtml}
@@ -919,6 +1091,13 @@
             });
         }
 
+        // Переключатель размеров
+        document.getElementById('size-switcher').addEventListener('click', (e) => {
+            const btn = e.target.closest('.size-btn');
+            if (!btn) return;
+            applyCardSize(btn.dataset.size);
+        });
+
         document.getElementById('maps-grid').addEventListener('click', (e) => {
             const btn = e.target.closest('.check-btn');
             if (!btn) return;
@@ -931,12 +1110,10 @@
             });
         });
 
-        // Клики по счётчикам в шапке
         document.getElementById('pill-new').addEventListener('click', () => setFilter('new'));
         document.getElementById('pill-completed').addEventListener('click', () => setFilter('completed'));
         document.getElementById('pill-top100').addEventListener('click', () => setFilter('top100'));
 
-        // Очистка меток NEW
         document.getElementById('clear-new-btn').addEventListener('click', () => {
             newlyAddedMap = {};
             saveNewMap();
