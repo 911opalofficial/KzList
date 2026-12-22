@@ -6,6 +6,7 @@ from curl_cffi import requests
 
 BASE_URL = "https://cybershoke.net"
 API_LIST_URL = BASE_URL + "/api/api/v2/leaderboard/data"
+API_MAP_URL = BASE_URL + "/api/api/v2/leaderboard/map"
 API_MAIN_URL = BASE_URL + "/api/api/v2/main/data"
 IMG_PREFIX = "https://cloud." + "cybershoke.net" + "/img/maps/2/"
 
@@ -20,7 +21,7 @@ HEADERS = {
 KZ_MAP_PATTERN = re.compile(r"^(?:kz|bkz|skz|vnl|kzpro|xc|kzr|kz_)[a-z0-9_-]+$", re.IGNORECASE)
 
 def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
-    """Резервный обход main/data только для карт, которых ещё вообще нет в leaderboard/data."""
+    """Находит все KZ-карты в общем списке серверов main/data."""
     if isinstance(node, dict):
         for key in ("name", "title", "category", "group", "label", "mode_name"):
             val = node.get(key)
@@ -53,12 +54,66 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
             else:
                 extract_kz_maps_from_tree(item, found_dict, current_tier)
 
+def find_tier_in_response(node):
+    """Рекурсивно достаёт точный tier (1-9) из ответа leaderboard/map."""
+    if isinstance(node, dict):
+        for key in ("tier", "map_tier"):
+            val = node.get(key)
+            if val is not None:
+                try:
+                    t_int = int(val)
+                    if 1 <= t_int <= 9:
+                        return t_int
+                except Exception:
+                    pass
+        for v in node.values():
+            res = find_tier_in_response(v)
+            if res is not None:
+                return res
+    elif isinstance(node, list):
+        for item in node:
+            res = find_tier_in_response(item)
+            if res is not None:
+                return res
+    return None
+
+def fetch_exact_map_tier(session, map_name):
+    """Точный запрос со страницы карты: {"map": map_name, "mode": 18}."""
+    try:
+        resp = session.post(
+            API_MAP_URL,
+            headers=HEADERS,
+            json={"map": map_name, "mode": 18},
+            timeout=15
+        )
+        if resp.status_code == 200:
+            tier = find_tier_in_response(resp.json())
+            if tier:
+                print(f"   [API map] {map_name} -> Tier {tier}")
+                return tier
+    except Exception as e:
+        print(f"   [API map] Ошибка для {map_name}: {e}")
+    return None
+
 def main():
     session = requests.Session(impersonate="chrome131")
-    final_maps = {}
+    server_maps = {}
+    lb_maps = {}
 
-    # 1. Основной источник: тот самый запрос 17.19 КБ со страницы /kz/maps
-    print("1. Загружаем полный каталог карт с точными тирами (leaderboard/data)...")
+    # 1. Загружаем список серверов main/data, чтобы увидеть все свежие новинки
+    print("1. Проверяем список серверов (main/data)...")
+    try:
+        resp_main = session.get(API_MAIN_URL, headers=HEADERS, timeout=30)
+        if resp_main.status_code == 200:
+            extract_kz_maps_from_tree(resp_main.json(), server_maps)
+            print(f"   Из каталога серверов найдено KZ-карт: {len(server_maps)}")
+    except Exception as e:
+        print("   Предупреждение при проверке main/data:", e)
+
+    time.sleep(1)
+
+    # 2. Загружаем основной список лидерборда KZ
+    print("2. Загружаем основной список лидерборда (leaderboard/data)...")
     payload = {
         "category": None,
         "id_games": "2",
@@ -78,30 +133,19 @@ def main():
 
     for item in raw_lb_list:
         m_name = item.get("map")
-        if m_name:
-            final_maps[m_name] = int(item.get("tier") or 1)
+        if m_name and item.get("tier"):
+            lb_maps[m_name] = int(item["tier"])
+    print(f"   Из лидерборда получено карт с точным тиром: {len(lb_maps)}")
 
-    print(f"   Получено карт из leaderboard/data: {len(final_maps)}")
-    for check_map in ("bkz_fapzor", "kz_evelor", "bkz_goldbhop", "kz_mjs_pestiaxith"):
-        if check_map in final_maps:
-            print(f"   Проверка {check_map}: Tier {final_maps[check_map]}")
+    # 3. Для всех новинок вне общего лидерборда запрашиваем {"map": name, "mode": 18}
+    final_maps = dict(lb_maps)
+    new_maps = [m for m in server_maps if m not in final_maps]
+    print(f"3. Новых карт вне общего лидерборда: {len(new_maps)}")
 
-    time.sleep(1)
-
-    # 2. Резерв: если карта только что вышла на сервере и её ещё нет в leaderboard/data
-    try:
-        resp_main = session.get(API_MAIN_URL, headers=HEADERS, timeout=30)
-        if resp_main.status_code == 200:
-            server_maps = {}
-            extract_kz_maps_from_tree(resp_main.json(), server_maps)
-            added = 0
-            for m_name, approx_tier in server_maps.items():
-                if m_name not in final_maps:
-                    final_maps[m_name] = approx_tier
-                    added += 1
-            print(f"2. Дополнительно найдено в main/data (ещё не в лидерборде): {added}")
-    except Exception as e:
-        print("   Предупреждение при проверке main/data:", e)
+    for m_name in new_maps:
+        exact_tier = fetch_exact_map_tier(session, m_name)
+        final_maps[m_name] = exact_tier if exact_tier else server_maps[m_name]
+        time.sleep(0.5)
 
     if not final_maps:
         raise RuntimeError("Не удалось загрузить список карт!")
