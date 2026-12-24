@@ -1,5 +1,5 @@
 {
-  "updated_at": "24.12.2026 20:45 МСК",
+  "updated_at": "24.12.2026 21:48 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1152,19 +1152,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
     },
     {
-      "name": "kz_worlds2026_red",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_red.jpg"
-    },
-    {
-      "name": "kz_worlds2026_yellow",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_yellow.jpg"
-    },
-    {
       "name": "kz_worlds2026_green",
       "tier": 1,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_green.jpg"
+    },
+    {
+      "name": "kz_worlds2026_red",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_red.jpg"
     },
     {
       "name": "kz_worlds2026_purple",
@@ -1172,19 +1167,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_purple.jpg"
     },
     {
+      "name": "kz_worlds2026_yellow",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_yellow.jpg"
+    },
+    {
       "name": "kz_worlds2026_blue",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_blue.jpg"
-    },
-    {
-      "name": "kz-astana",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz-astana.jpg"
-    },
-    {
-      "name": "kz-kazakhstan",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz-kazakhstan.jpg"
     }
   ]
 }
