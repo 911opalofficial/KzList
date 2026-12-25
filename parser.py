@@ -18,7 +18,9 @@ HEADERS = {
     "Referer": BASE_URL + "/ru/cs2/leaderboard/kz/maps",
 }
 
-KZ_MAP_PATTERN = re.compile(r"^(?:kz|bkz|skz|vnl|kzpro|xc|kzr|kz_)[a-z0-9_-]+$", re.IGNORECASE)
+# Только нижнее подчёркивание (_) — исключает серверные локации вроде kz-astana и kz-kazakhstan
+KZ_MAP_PATTERN = re.compile(r"^(?:kz|bkz|skz|vnl|kzpro|xc|kzr)_[a-z0-9_]+$", re.IGNORECASE)
+IGNORED_TREE_KEYS = {"servers_locations", "servers_ping", "country_list", "client", "users_pro_list"}
 
 def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
     if isinstance(node, dict):
@@ -30,6 +32,8 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
                     current_tier = int(m.group(1))
 
         for k, v in node.items():
+            if k in IGNORED_TREE_KEYS:
+                continue
             if isinstance(v, str):
                 candidate = v.strip()
                 if KZ_MAP_PATTERN.match(candidate) and not candidate.startswith("http"):
@@ -54,12 +58,10 @@ def extract_kz_maps_from_tree(node, found_dict, current_tier=None):
                 extract_kz_maps_from_tree(item, found_dict, current_tier)
 
 def extract_tier_from_map_api(raw_json):
-    """Ищет тир карты в ответе leaderboard/map, игнорируя списки рекордов."""
     if not isinstance(raw_json, dict):
         return None
     root = raw_json.get("data") if isinstance(raw_json.get("data"), dict) else raw_json
 
-    # Проверяем прямые ключи тира в корне ответа и во вложенных объектах карты
     candidates = [root]
     for sub_key in ("map", "map_info", "info", "stats", "meta"):
         if isinstance(root.get(sub_key), dict):
@@ -76,7 +78,7 @@ def extract_tier_from_map_api(raw_json):
                     pass
     return None
 
-def fetch_exact_map_tier(session, map_name, debug=False):
+def fetch_exact_map_tier(session, map_name):
     try:
         resp = session.post(
             API_MAP_URL,
@@ -85,13 +87,7 @@ def fetch_exact_map_tier(session, map_name, debug=False):
             timeout=15
         )
         if resp.status_code == 200:
-            raw = resp.json()
-            if debug:
-                # Выводим ключи и значения верхнего уровня без длинного списка игроков
-                root = raw.get("data") if isinstance(raw.get("data"), dict) else raw
-                clean_preview = {k: v for k, v in root.items() if not isinstance(v, list)}
-                print(f"   [DEBUG {map_name}] Ответ сервера: {json.dumps(clean_preview, ensure_ascii=False)[:400]}")
-            tier = extract_tier_from_map_api(raw)
+            tier = extract_tier_from_map_api(resp.json())
             if tier:
                 print(f"   [API map] {map_name} -> Tier {tier}")
                 return tier
@@ -144,7 +140,7 @@ def main():
     print(f"3. Новых карт вне общего лидерборда: {len(new_maps)}")
 
     for m_name in new_maps:
-        exact_tier = fetch_exact_map_tier(session, m_name, debug=(m_name == "bkz_fapzor"))
+        exact_tier = fetch_exact_map_tier(session, m_name)
         final_maps[m_name] = exact_tier if exact_tier else server_maps[m_name]
         time.sleep(0.5)
 
