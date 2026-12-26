@@ -1,5 +1,5 @@
 {
-  "updated_at": "26.12.2026 21:12 МСК",
+  "updated_at": "27.12.2026 01:00 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1177,14 +1177,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
     },
     {
+      "name": "kz_blackforest",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_blackforest.jpg"
+    },
+    {
       "name": "kz_claustrophilia",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrophilia.jpg"
-    },
-    {
-      "name": "kz_claustrolapse",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrolapse.jpg"
     },
     {
       "name": "kz_claustroscend",
@@ -1192,9 +1192,9 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustroscend.jpg"
     },
     {
-      "name": "kz_blackforest",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_blackforest.jpg"
+      "name": "kz_claustrolapse",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrolapse.jpg"
     }
   ]
 }
