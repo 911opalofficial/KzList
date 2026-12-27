@@ -17,7 +17,10 @@
             --orb-2: rgba(56, 189, 248, 0.13);
             --orb-3: rgba(168, 85, 247, 0.11);
             --theme-accent: #818cf8;
-            --theme-glare: rgba(129, 140, 248, 0.18);
+
+            --purple-glow: rgba(192, 38, 211, 0.28);
+            --purple-border: rgba(217, 70, 239, 0.72);
+            --purple-text: #f0abfc;
 
             --gold-glow: rgba(250, 204, 21, 0.16);
             --gold-border: rgba(250, 204, 21, 0.45);
@@ -32,48 +35,13 @@
             --blue-text: #7dd3fc;
         }
 
-        body[data-theme="indigo"] {
-            --orb-1: rgba(99, 102, 241, 0.18);
-            --orb-2: rgba(56, 189, 248, 0.13);
-            --orb-3: rgba(168, 85, 247, 0.11);
-            --theme-accent: #818cf8;
-            --theme-glare: rgba(129, 140, 248, 0.18);
-        }
-        body[data-theme="emerald"] {
-            --orb-1: rgba(16, 185, 129, 0.18);
-            --orb-2: rgba(52, 211, 153, 0.12);
-            --orb-3: rgba(6, 182, 212, 0.10);
-            --theme-accent: #34d399;
-            --theme-glare: rgba(52, 211, 153, 0.18);
-        }
-        body[data-theme="gold"] {
-            --orb-1: rgba(234, 179, 8, 0.16);
-            --orb-2: rgba(245, 158, 11, 0.12);
-            --orb-3: rgba(251, 191, 36, 0.09);
-            --theme-accent: #facc15;
-            --theme-glare: rgba(250, 204, 21, 0.18);
-        }
-        body[data-theme="purple"] {
-            --orb-1: rgba(168, 85, 247, 0.19);
-            --orb-2: rgba(236, 72, 153, 0.12);
-            --orb-3: rgba(99, 102, 241, 0.11);
-            --theme-accent: #c084fc;
-            --theme-glare: rgba(192, 132, 252, 0.18);
-        }
-        body[data-theme="crimson"] {
-            --orb-1: rgba(244, 63, 94, 0.18);
-            --orb-2: rgba(239, 68, 68, 0.12);
-            --orb-3: rgba(249, 115, 22, 0.10);
-            --theme-accent: #fb7185;
-            --theme-glare: rgba(251, 113, 133, 0.18);
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
+        body[data-theme="indigo"] { --orb-1: rgba(99, 102, 241, 0.18); --orb-2: rgba(56, 189, 248, 0.13); --orb-3: rgba(168, 85, 247, 0.11); --theme-accent: #818cf8; }
+        body[data-theme="emerald"] { --orb-1: rgba(16, 185, 129, 0.18); --orb-2: rgba(52, 211, 153, 0.12); --orb-3: rgba(6, 182, 212, 0.10); --theme-accent: #34d399; }
+        body[data-theme="gold"] { --orb-1: rgba(234, 179, 8, 0.16); --orb-2: rgba(245, 158, 11, 0.12); --orb-3: rgba(251, 191, 36, 0.09); --theme-accent: #facc15; }
+        body[data-theme="purple"] { --orb-1: rgba(168, 85, 247, 0.19); --orb-2: rgba(236, 72, 153, 0.12); --orb-3: rgba(99, 102, 241, 0.11); --theme-accent: #c084fc; }
+        body[data-theme="crimson"] { --orb-1: rgba(244, 63, 94, 0.18); --orb-2: rgba(239, 68, 68, 0.12); --orb-3: rgba(249, 115, 22, 0.10); --theme-accent: #fb7185; }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         html { scroll-behavior: smooth; }
 
         body {
@@ -86,64 +54,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .ambient-stage {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: -1;
-            contain: strict;
-        }
+        .ambient-stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; contain: strict; }
+        .ambient-light { position: absolute; border-radius: 50%; filter: blur(115px); will-change: transform; transform: translate3d(0, 0, 0); transition: background 0.8s ease; }
 
-        .ambient-light {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(115px);
-            will-change: transform;
-            transform: translate3d(0, 0, 0);
-            transition: background 0.8s ease;
-        }
+        .light-1 { width: 540px; height: 540px; background: var(--orb-1); top: -120px; left: -100px; animation: floatOrb1 18s ease-in-out infinite alternate; }
+        .light-2 { width: 620px; height: 620px; background: var(--orb-2); bottom: -160px; right: -120px; animation: floatOrb2 22s ease-in-out infinite alternate; }
+        .light-3 { width: 440px; height: 440px; background: var(--orb-3); top: 38%; left: 42%; animation: floatOrb3 16s ease-in-out infinite alternate; }
 
-        .light-1 {
-            width: 540px;
-            height: 540px;
-            background: var(--orb-1);
-            top: -120px;
-            left: -100px;
-            animation: floatOrb1 18s ease-in-out infinite alternate;
-        }
-        .light-2 {
-            width: 620px;
-            height: 620px;
-            background: var(--orb-2);
-            bottom: -160px;
-            right: -120px;
-            animation: floatOrb2 22s ease-in-out infinite alternate;
-        }
-        .light-3 {
-            width: 440px;
-            height: 440px;
-            background: var(--orb-3);
-            top: 38%;
-            left: 42%;
-            animation: floatOrb3 16s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatOrb1 {
-            0%   { transform: translate3d(0px, 0px, 0) scale(1); }
-            50%  { transform: translate3d(130px, 90px, 0) scale(1.12); }
-            100% { transform: translate3d(40px, 180px, 0) scale(0.95); }
-        }
-        @keyframes floatOrb2 {
-            0%   { transform: translate3d(0px, 0px, 0) scale(1); }
-            50%  { transform: translate3d(-150px, -80px, 0) scale(1.1); }
-            100% { transform: translate3d(-60px, -170px, 0) scale(0.94); }
-        }
-        @keyframes floatOrb3 {
-            0%   { transform: translate3d(0px, 0px, 0) scale(0.95); }
-            50%  { transform: translate3d(-110px, 85px, 0) scale(1.15); }
-            100% { transform: translate3d(120px, -65px, 0) scale(1.02); }
-        }
+        @keyframes floatOrb1 { 0% { transform: translate3d(0px, 0px, 0) scale(1); } 50% { transform: translate3d(130px, 90px, 0) scale(1.12); } 100% { transform: translate3d(40px, 180px, 0) scale(0.95); } }
+        @keyframes floatOrb2 { 0% { transform: translate3d(0px, 0px, 0) scale(1); } 50% { transform: translate3d(-150px, -80px, 0) scale(1.1); } 100% { transform: translate3d(-60px, -170px, 0) scale(0.94); } }
+        @keyframes floatOrb3 { 0% { transform: translate3d(0px, 0px, 0) scale(0.95); } 50% { transform: translate3d(-110px, 85px, 0) scale(1.15); } 100% { transform: translate3d(120px, -65px, 0) scale(1.02); } }
 
         .container { max-width: 1380px; margin: 0 auto; }
 
@@ -159,234 +79,73 @@
             contain: layout paint style;
         }
 
-        .glass-panel::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(
-                520px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-                var(--theme-glare),
-                transparent 48%
-            );
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .glass-panel:hover::before { opacity: 1; }
-        .glass-panel > * { position: relative; z-index: 1; }
-        header {
-            padding: 1.4rem 1.8rem;
-            margin-bottom: 1.25rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
+        header { padding: 1.4rem 1.8rem; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; }
         .header-left { display: flex; align-items: center; gap: 1.15rem; }
 
-        .main-ring-wrap {
-            position: relative;
-            width: 64px;
-            height: 64px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
+        .main-ring-wrap { position: relative; width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
         .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 5.5; }
+        .ring-fill-completed { fill: none; stroke: #10b981; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45)); }
+        .ring-fill-top100 { fill: none; stroke: #eab308; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.55)); }
+        .ring-fill-top50 { fill: none; stroke: #d946ef; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.65)); }
 
-        .ring-fill-completed {
-            fill: none;
-            stroke: #10b981;
-            stroke-width: 5.5;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45));
-        }
-
-        .ring-fill-top100 {
-            fill: none;
-            stroke: #eab308;
-            stroke-width: 5.5;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.55));
-        }
-
-        .main-ring-label {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1;
-        }
-
-        .title-block h1 {
-            font-size: 1.7rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(90deg, #ffffff, #a5b4fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
+        .main-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; color: #fff; line-height: 1; }
+        .title-block h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(90deg, #ffffff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .title-block p { color: var(--text-muted); font-size: 0.84rem; margin-top: 0.25rem; }
 
-        .theme-picker {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 0.45rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            padding: 4px 9px;
-            border-radius: 99px;
-        }
-
+        .theme-picker { display: inline-flex; align-items: center; gap: 6px; margin-top: 0.45rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); padding: 4px 9px; border-radius: 99px; }
         .theme-picker-label { font-size: 0.72rem; color: var(--text-muted); margin-right: 2px; }
-
-        .theme-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 255, 255, 0.3);
-            cursor: pointer;
-            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
-            will-change: transform;
-        }
+        .theme-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); cursor: pointer; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease; will-change: transform; }
         .theme-dot:hover { transform: scale3d(1.25, 1.25, 1); }
         .theme-dot.active { transform: scale3d(1.25, 1.25, 1); border-color: #fff; box-shadow: 0 0 10px currentColor; }
 
         .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-        .stats-bar { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+        .stats-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 
-        .stat-pill {
-            padding: 0.52rem 0.95rem;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.18s ease, background 0.18s ease;
-            will-change: transform;
-        }
-
+        .stat-pill { padding: 0.52rem 0.9rem; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); display: flex; flex-direction: column; transition: transform 0.18s ease, background 0.18s ease; will-change: transform; }
         .stat-pill.clickable { cursor: pointer; }
         .stat-pill.clickable:hover { background: rgba(255, 255, 255, 0.08); transform: translate3d(0, -2px, 0); }
         .stat-pill span.label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        .stat-pill span.value { font-size: 1.12rem; font-weight: 700; margin-top: 2px; }
+        .stat-pill span.value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+        .stat-pill.purple span.value { color: var(--purple-text); text-shadow: 0 0 12px rgba(217, 70, 239, 0.5); }
         .stat-pill.gold span.value { color: var(--gold-text); }
         .stat-pill.green span.value { color: var(--green-text); }
         .stat-pill.blue span.value { color: var(--blue-text); }
 
         .action-buttons { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-
-        .btn-action {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #fff;
-            padding: 0.6rem 1rem;
-            border-radius: 13px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-            will-change: transform;
-        }
-
+        .btn-action { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 0.6rem 1rem; border-radius: 13px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease; will-change: transform; }
         .btn-action:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); transform: translate3d(0, -1px, 0); }
         .btn-action:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
-            color: var(--text-muted);
-            padding: 0.6rem 0.85rem;
-            border-radius: 13px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            transition: background 0.18s ease, color 0.18s ease;
-        }
+        .btn-secondary { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); color: var(--text-muted); padding: 0.6rem 0.85rem; border-radius: 13px; cursor: pointer; font-size: 0.82rem; transition: background 0.18s ease, color 0.18s ease; }
         .btn-secondary:hover { background: var(--glass-hover); color: #fff; }
 
-        .tier-progress-panel {
-            padding: 0.95rem 1.35rem;
-            margin-bottom: 1.25rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-            gap: 0.7rem;
-        }
-
-        .tier-prog-item {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            padding: 0.55rem 0.7rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-            will-change: transform;
-        }
-
+        .tier-progress-panel { padding: 0.95rem 1.35rem; margin-bottom: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 0.7rem; }
+        .tier-prog-item { background: rgba(255, 255, 255, 0.025); border: 1px solid var(--glass-border); border-radius: 14px; padding: 0.55rem 0.7rem; cursor: pointer; display: flex; align-items: center; gap: 0.65rem; transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease; will-change: transform; }
         .tier-prog-item:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.25); transform: translate3d(0, -2px, 0); }
-        .tier-prog-item.active-tier { background: rgba(255, 255, 255, 0.12); border-color: var(--theme-accent); box-shadow: 0 0 18px var(--theme-glare); }
+        .tier-prog-item.active-tier { background: rgba(255, 255, 255, 0.12); border-color: var(--theme-accent); }
 
         .tier-ring-box { position: relative; width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .tier-ring-box .ring-bg, .tier-ring-box .ring-fill-completed, .tier-ring-box .ring-fill-top100 { stroke-width: 4; }
+        .tier-ring-box .ring-bg, .tier-ring-box .ring-fill-completed, .tier-ring-box .ring-fill-top100, .tier-ring-box .ring-fill-top50 { stroke-width: 4; }
         .tier-ring-icon { position: absolute; width: 21px; height: 21px; object-fit: contain; pointer-events: none; }
         .tier-ring-fallback { position: absolute; font-size: 0.78rem; font-weight: 800; color: #fff; }
 
         .tier-prog-info { display: flex; flex-direction: column; min-width: 0; }
         .tier-prog-title { font-size: 0.78rem; font-weight: 700; color: #fff; }
         .tier-prog-counts { font-size: 0.71rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
-        .tier-prog-top { font-size: 0.68rem; color: var(--gold-text); margin-top: 1px; }
-        .toast {
-            display: none;
-            padding: 0.85rem 1.25rem;
-            margin-bottom: 1.25rem;
-            border-radius: 14px;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #bae6fd;
-            font-size: 0.9rem;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
+        .tier-prog-top { font-size: 0.68rem; color: var(--gold-text); margin-top: 1px; white-space: nowrap; }
+
+        .toast { display: none; padding: 0.85rem 1.25rem; margin-bottom: 1.25rem; border-radius: 14px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; font-size: 0.9rem; justify-content: space-between; align-items: center; gap: 1rem; }
         .toast.show { display: flex; }
 
         .controls { padding: 1rem 1.5rem; margin-bottom: 1.75rem; display: flex; flex-direction: column; gap: 0.9rem; }
         .controls-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; }
         .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 
-        button.filter-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--glass-border);
-            color: var(--text-muted);
-            padding: 0.52rem 0.95rem;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 0.86rem;
-            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-        }
-
+        button.filter-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--text-muted); padding: 0.52rem 0.9rem; border-radius: 12px; cursor: pointer; font-size: 0.85rem; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
         button.filter-btn:hover { background: var(--glass-hover); color: #fff; }
         button.filter-btn.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; }
+        button.filter-btn.purple-btn.active { background: rgba(192, 38, 211, 0.25); border-color: var(--purple-border); color: var(--purple-text); box-shadow: 0 0 16px rgba(217, 70, 239, 0.35); }
         button.filter-btn.new-btn.has-new { border-color: var(--blue-border); color: var(--blue-text); background: rgba(56, 189, 248, 0.08); }
         button.filter-btn.new-btn.active { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
 
@@ -396,6 +155,7 @@
         .size-btn.active { background: rgba(255, 255, 255, 0.16); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
 
         .search-box { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+        .search-input-wrap { position: relative; display: inline-flex; align-items: center; }
 
         input[type="text"], select {
             background: rgba(15, 15, 20, 0.78);
@@ -406,15 +166,18 @@
             outline: none;
             font-size: 0.88rem;
         }
+        input[type="text"] { padding-right: 2rem; min-width: 210px; }
+        .clear-search-btn { position: absolute; right: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; display: none; padding: 2px 4px; }
+        .clear-search-btn:hover { color: #fff; }
+        .clear-search-btn.visible { display: block; }
+
         select { cursor: pointer; }
         input[type="text"]:focus, select:focus { border-color: rgba(255, 255, 255, 0.35); }
         select option { background: #111116; color: #f3f4f6; }
 
-        .maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.4rem; }
+        .maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.4rem; }
 
         .map-card {
-            --glare-color: var(--theme-glare);
-            --border-glare: rgba(255, 255, 255, 0.48);
             background: var(--glass-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -430,39 +193,21 @@
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
         }
 
-        .map-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), var(--glare-color), transparent 65%);
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            pointer-events: none;
-            z-index: 3;
-            mix-blend-mode: screen;
-        }
-
-        .map-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1px;
-            background: radial-gradient(220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), var(--border-glare), transparent 70%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .map-card:hover::before, .map-card:hover::after { opacity: 1; }
         .map-card:hover { transform: translate3d(0, -4px, 0); background: var(--glass-hover); }
-        .map-card.top100 { --glare-color: rgba(250, 204, 21, 0.25); --border-glare: rgba(253, 224, 71, 0.85); border-color: var(--gold-border); box-shadow: 0 8px 30px var(--gold-glow); }
-        .map-card.completed { --glare-color: rgba(52, 211, 153, 0.23); --border-glare: rgba(110, 231, 183, 0.8); border-color: var(--green-border); box-shadow: 0 8px 25px var(--green-glow); }
-        .map-card.is-new-card { --glare-color: rgba(56, 189, 248, 0.25); --border-glare: rgba(125, 211, 252, 0.85); border-color: var(--blue-border); box-shadow: 0 8px 25px var(--blue-glow); }
+
+        /* Ярко-фиолетовое свечение для карт в Топ-50 */
+        .map-card.top50 {
+            border-color: var(--purple-border);
+            box-shadow: 0 0 28px var(--purple-glow), inset 0 0 18px rgba(192, 38, 211, 0.14);
+            background: rgba(192, 38, 211, 0.055);
+        }
+        .map-card.top50:hover {
+            box-shadow: 0 4px 36px rgba(217, 70, 239, 0.42), inset 0 0 22px rgba(192, 38, 211, 0.2);
+        }
+
+        .map-card.top100 { border-color: var(--gold-border); box-shadow: 0 8px 30px var(--gold-glow); }
+        .map-card.completed { border-color: var(--green-border); box-shadow: 0 8px 25px var(--green-glow); }
+        .map-card.is-new-card { border-color: var(--blue-border); box-shadow: 0 8px 25px var(--blue-glow); }
         .map-card.uncompleted { opacity: 0.84; }
         .map-card.uncompleted:hover, .map-card.is-new-card { opacity: 1; }
         .map-card.highlight-random { border-color: #38bdf8 !important; box-shadow: 0 0 35px rgba(56, 189, 248, 0.5) !important; opacity: 1 !important; transform: scale3d(1.02, 1.02, 1); }
@@ -476,6 +221,7 @@
         .tier-svg-icon { width: 20px; height: 20px; object-fit: contain; display: block; }
 
         .status-badge { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 5px 10px; border-radius: 9px; font-size: 0.75rem; font-weight: 700; }
+        .status-badge.top50 { background: rgba(192, 38, 211, 0.32); border: 1px solid var(--purple-border); color: var(--purple-text); box-shadow: 0 0 14px rgba(217, 70, 239, 0.45); }
         .status-badge.top100 { background: rgba(250, 204, 21, 0.22); border: 1px solid var(--gold-border); color: var(--gold-text); }
         .status-badge.completed { background: rgba(52, 211, 153, 0.22); border: 1px solid var(--green-border); color: var(--green-text); }
         .status-badge.uncompleted { background: rgba(0, 0, 0, 0.68); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
@@ -485,27 +231,24 @@
         .map-title { position: absolute; bottom: 10px; left: 14px; right: 14px; z-index: 2; font-size: 1.08rem; font-weight: 700; color: #fff; text-decoration: none; text-shadow: 0 2px 8px rgba(0,0,0,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .map-title:hover { text-decoration: underline; }
 
-        .card-checks { padding: 0.85rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 5; }
+        /* 3 кнопки в ряд: Пройдена | Топ-100 | Топ-50 */
+        .card-checks { padding: 0.8rem 0.85rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 5; }
 
         .check-btn {
-            display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.5rem 0.6rem; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.48rem 0.4rem; border-radius: 10px;
             background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); color: var(--text-muted);
-            font-size: 0.82rem; font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap;
+            font-size: 0.78rem; font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap;
             will-change: transform; transform: translate3d(0, 0, 0) scale(1);
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
         }
 
         .check-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
         .check-btn:active { transform: translate3d(0, 0, 0) scale(0.93); }
 
-        @keyframes checkPop {
-            0%   { transform: scale3d(0.88, 0.88, 1); }
-            55%  { transform: scale3d(1.08, 1.08, 1); }
-            100% { transform: scale3d(1, 1, 1); }
-        }
+        @keyframes checkPop { 0% { transform: scale3d(0.88, 0.88, 1); } 55% { transform: scale3d(1.08, 1.08, 1); } 100% { transform: scale3d(1, 1, 1); } }
         .check-btn.just-toggled { animation: checkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-        .check-box-icon { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; transition: background 0.16s ease, border-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .check-box-icon { width: 15px; height: 15px; border-radius: 5px; border: 1.5px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; transition: background 0.16s ease, border-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .check-btn.checked .check-box-icon { transform: scale3d(1.1, 1.1, 1); }
 
         .check-btn.is-completed.checked { background: rgba(52, 211, 153, 0.15); border-color: var(--green-border); color: var(--green-text); }
@@ -514,10 +257,14 @@
         .check-btn.is-top100.checked { background: rgba(250, 204, 21, 0.16); border-color: var(--gold-border); color: var(--gold-text); }
         .check-btn.is-top100.checked .check-box-icon { background: #eab308; border-color: #eab308; color: #050507; font-weight: 900; }
 
+        .check-btn.is-top50.checked { background: rgba(192, 38, 211, 0.24); border-color: var(--purple-border); color: var(--purple-text); box-shadow: 0 0 14px rgba(217, 70, 239, 0.38); }
+        .check-btn.is-top50.checked .check-box-icon { background: #d946ef; border-color: #d946ef; color: #050507; font-weight: 900; }
+
         .spark-particle { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 9999; will-change: transform, opacity; animation: sparkFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes sparkFly { 0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.2); } }
 
-        .maps-grid.size-medium { grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 1rem; }
+        /* СРЕДНИЕ КАРТОЧКИ */
+        .maps-grid.size-medium { grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; }
         .maps-grid.size-medium .map-card { border-radius: 15px; }
         .maps-grid.size-medium .card-image-wrap { height: 120px; }
         .maps-grid.size-medium .tier-badge { top: 8px; left: 8px; padding: 2px 7px; font-size: 0.7rem; gap: 4px; border-radius: 7px; }
@@ -525,11 +272,12 @@
         .maps-grid.size-medium .status-badge { top: 8px; right: 8px; padding: 3px 7px; font-size: 0.68rem; border-radius: 7px; }
         .maps-grid.size-medium .new-badge { top: 36px; left: 8px; font-size: 0.62rem; padding: 1px 6px; }
         .maps-grid.size-medium .map-title { bottom: 8px; left: 10px; right: 10px; font-size: 0.94rem; }
-        .maps-grid.size-medium .card-checks { padding: 0.6rem 0.7rem; gap: 0.45rem; }
-        .maps-grid.size-medium .check-btn { padding: 0.4rem 0.45rem; font-size: 0.75rem; gap: 0.35rem; border-radius: 8px; }
-        .maps-grid.size-medium .check-box-icon { width: 14px; height: 14px; font-size: 10px; }
+        .maps-grid.size-medium .card-checks { padding: 0.55rem 0.6rem; gap: 0.35rem; }
+        .maps-grid.size-medium .check-btn { padding: 0.38rem 0.3rem; font-size: 0.71rem; gap: 0.25rem; border-radius: 8px; }
+        .maps-grid.size-medium .check-box-icon { width: 13px; height: 13px; font-size: 9px; }
 
-        .maps-grid.size-small { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.75rem; }
+        /* МЕЛКИЕ КАРТОЧКИ */
+        .maps-grid.size-small { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 0.75rem; }
         .maps-grid.size-small .map-card { border-radius: 13px; }
         .maps-grid.size-small .card-image-wrap { height: 92px; }
         .maps-grid.size-small .tier-badge { top: 6px; left: 6px; padding: 2px 5px; font-size: 0.64rem; gap: 3px; border-radius: 6px; }
@@ -538,9 +286,9 @@
         .maps-grid.size-small .status-badge { top: 6px; right: 6px; padding: 2px 6px; font-size: 0.62rem; border-radius: 6px; }
         .maps-grid.size-small .new-badge { top: 30px; left: 6px; font-size: 0.58rem; padding: 1px 5px; }
         .maps-grid.size-small .map-title { bottom: 6px; left: 8px; right: 8px; font-size: 0.82rem; }
-        .maps-grid.size-small .card-checks { padding: 0.45rem 0.5rem; gap: 0.35rem; }
-        .maps-grid.size-small .check-btn { padding: 0.32rem 0.3rem; font-size: 0.68rem; gap: 0.25rem; border-radius: 7px; }
-        .maps-grid.size-small .check-box-icon { width: 12px; height: 12px; font-size: 9px; border-radius: 4px; }
+        .maps-grid.size-small .card-checks { padding: 0.42rem 0.45rem; gap: 0.28rem; }
+        .maps-grid.size-small .check-btn { padding: 0.3rem 0.2rem; font-size: 0.64rem; gap: 0.2rem; border-radius: 7px; }
+        .maps-grid.size-small .check-box-icon { width: 11px; height: 11px; font-size: 8px; border-radius: 4px; }
 
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); font-size: 1rem; }
 
@@ -560,12 +308,14 @@
     <div class="container">
         <header class="glass-panel">
             <div class="header-left">
-                <div class="main-ring-wrap" title="Общий прогресс прохождения и Топ-100">
+                <div class="main-ring-wrap" title="Общий прогресс: Пройдено / Топ-100 / Топ-50">
                     <svg class="ring-svg" viewBox="0 0 64 64">
                         <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
                         <circle class="ring-fill-completed" id="main-ring-completed" cx="32" cy="32" r="27"
                                 stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
                         <circle class="ring-fill-top100" id="main-ring-top100" cx="32" cy="32" r="27"
+                                stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
+                        <circle class="ring-fill-top50" id="main-ring-top50" cx="32" cy="32" r="27"
                                 stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
                     </svg>
                     <div class="main-ring-label">
@@ -605,6 +355,10 @@
                         <span class="label">ПБ в Топ-100</span>
                         <span class="value" id="stat-top100">0</span>
                     </div>
+                    <div class="stat-pill purple clickable" id="pill-top50" title="Показать ПБ в Топ-50">
+                        <span class="label">ПБ в Топ-50</span>
+                        <span class="value" id="stat-top50">0</span>
+                    </div>
                 </div>
 
                 <div class="action-buttons">
@@ -629,6 +383,7 @@
                 <div class="filter-group">
                     <button class="filter-btn active" data-filter="all">Все карты</button>
                     <button class="filter-btn new-btn" data-filter="new" id="new-filter-btn">🆕 Только новые (0)</button>
+                    <button class="filter-btn purple-btn" data-filter="top50">🔮 ПБ в Топ-50</button>
                     <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
                     <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
                     <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
@@ -646,7 +401,8 @@
                         <option value="default">Сортировка: По умолчанию</option>
                         <option value="newest-first">🆕 Сначала новые</option>
                         <option value="oldest-first">Сначала старые</option>
-                        <option value="status-top100">Статус: Сначала Топ-100</option>
+                        <option value="status-top50">🔮 Статус: Сначала Топ-50</option>
+                        <option value="status-top100">👑 Статус: Сначала Топ-100</option>
                         <option value="status-uncompleted">Статус: Сначала не пройденные</option>
                         <option value="status-completed">Статус: Сначала пройденные</option>
                         <option value="tier-asc">Тир: Сначала лёгкие (1 → 9)</option>
@@ -668,7 +424,10 @@
                         <option value="9">Tier 9</option>
                     </select>
 
-                    <input type="text" id="search-input" placeholder="Поиск карты...">
+                    <div class="search-input-wrap">
+                        <input type="text" id="search-input" placeholder="Поиск по названию карты...">
+                        <button class="clear-search-btn" id="clear-search-btn" title="Очистить поиск">✕</button>
+                    </div>
                     <button class="btn-secondary" id="reset-filters-btn" title="Сбросить все фильтры">✖ Сброс</button>
                 </div>
             </div>
@@ -692,26 +451,6 @@
         let currentStatusFilter = 'all';
         let currentCardSize = 'large';
         let lastToggledInfo = null;
-
-        let pendingPointerEvent = null;
-        let rafScheduled = false;
-
-        document.addEventListener('pointermove', (e) => {
-            pendingPointerEvent = e;
-            if (!rafScheduled) {
-                rafScheduled = true;
-                requestAnimationFrame(() => {
-                    rafScheduled = false;
-                    if (!pendingPointerEvent) return;
-                    const target = pendingPointerEvent.target.closest('.map-card, .glass-panel');
-                    if (target) {
-                        const rect = target.getBoundingClientRect();
-                        target.style.setProperty('--mouse-x', (pendingPointerEvent.clientX - rect.left) + 'px');
-                        target.style.setProperty('--mouse-y', (pendingPointerEvent.clientY - rect.top) + 'px');
-                    }
-                });
-            }
-        }, { passive: true });
 
         function spawnSparks(x, y, color) {
             const count = 8;
@@ -801,6 +540,7 @@
             localStorage.setItem(STORAGE_NEW_KEY, JSON.stringify(newlyAddedMap));
             updateNewCounters();
         }
+
         function updateNewCounters() {
             const count = Object.keys(newlyAddedMap).length;
             const filterBtn = document.getElementById('new-filter-btn');
@@ -820,7 +560,12 @@
         }
 
         function getMapFlags(mapName) {
-            return userProgress[mapName] || { completed: false, top100: false };
+            const raw = userProgress[mapName] || {};
+            return {
+                completed: Boolean(raw.completed),
+                top100: Boolean(raw.top100),
+                top50: Boolean(raw.top50)
+            };
         }
 
         function toggleFlag(mapName, flagType, clickEvent) {
@@ -828,22 +573,32 @@
             const updated = { ...current };
             let turnedOn = false;
 
-            if (flagType === 'top100') {
+            if (flagType === 'top50') {
+                updated.top50 = !current.top50;
+                if (updated.top50) {
+                    updated.top100 = true;
+                    updated.completed = true;
+                    turnedOn = true;
+                }
+            } else if (flagType === 'top100') {
                 updated.top100 = !current.top100;
                 if (updated.top100) {
                     updated.completed = true;
                     turnedOn = true;
+                } else {
+                    updated.top50 = false;
                 }
             } else if (flagType === 'completed') {
                 updated.completed = !current.completed;
                 if (!updated.completed) {
                     updated.top100 = false;
+                    updated.top50 = false;
                 } else {
                     turnedOn = true;
                 }
             }
 
-            if (!updated.completed && !updated.top100) {
+            if (!updated.completed && !updated.top100 && !updated.top50) {
                 delete userProgress[mapName];
             } else {
                 userProgress[mapName] = updated;
@@ -852,7 +607,9 @@
             lastToggledInfo = { map: mapName, type: flagType };
 
             if (turnedOn && clickEvent) {
-                const sparkColor = flagType === 'top100' ? '#fde047' : '#34d399';
+                let sparkColor = '#34d399';
+                if (flagType === 'top100') sparkColor = '#fde047';
+                if (flagType === 'top50') sparkColor = '#e879f9';
                 spawnSparks(clickEvent.clientX, clickEvent.clientY, sparkColor);
             }
 
@@ -863,6 +620,7 @@
 
         function getMapStatus(mapName) {
             const flags = getMapFlags(mapName);
+            if (flags.top50) return 'top50';
             if (flags.top100) return 'top100';
             if (flags.completed) return 'completed';
             return 'uncompleted';
@@ -880,22 +638,25 @@
             const total = allMaps.length;
             let completed = 0;
             let top100 = 0;
+            let top50 = 0;
 
             const tierStats = {};
             for (let t = 1; t <= 9; t++) {
-                tierStats[t] = { total: 0, completed: 0, top100: 0 };
+                tierStats[t] = { total: 0, completed: 0, top100: 0, top50: 0 };
             }
 
             allMaps.forEach(m => {
                 const flags = getMapFlags(m.name);
                 if (flags.completed) completed++;
                 if (flags.top100) top100++;
+                if (flags.top50) top50++;
 
                 const t = Number(m.tier) || 1;
                 if (tierStats[t]) {
                     tierStats[t].total++;
                     if (flags.completed) tierStats[t].completed++;
                     if (flags.top100) tierStats[t].top100++;
+                    if (flags.top50) tierStats[t].top50++;
                 }
             });
 
@@ -903,13 +664,13 @@
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-completed').textContent = completed + ' (' + pct + '%)';
             document.getElementById('stat-top100').textContent = top100;
+            document.getElementById('stat-top50').textContent = top50;
             document.getElementById('main-ring-pct').textContent = pct + '%';
 
             const mainCirc = 2 * Math.PI * 27;
-            const compRatio = total ? (completed / total) : 0;
-            const topRatio = total ? (top100 / total) : 0;
-            document.getElementById('main-ring-completed').style.strokeDashoffset = mainCirc * (1 - compRatio);
-            document.getElementById('main-ring-top100').style.strokeDashoffset = mainCirc * (1 - topRatio);
+            document.getElementById('main-ring-completed').style.strokeDashoffset = mainCirc * (1 - (total ? completed / total : 0));
+            document.getElementById('main-ring-top100').style.strokeDashoffset = mainCirc * (1 - (total ? top100 / total : 0));
+            document.getElementById('main-ring-top50').style.strokeDashoffset = mainCirc * (1 - (total ? top50 / total : 0));
 
             updateNewCounters();
 
@@ -923,7 +684,8 @@
                 if (st.total === 0) continue;
 
                 const compOffset = tierCirc * (1 - (st.completed / st.total));
-                const topOffset = tierCirc * (1 - (st.top100 / st.total));
+                const top100Offset = tierCirc * (1 - (st.top100 / st.total));
+                const top50Offset = tierCirc * (1 - (st.top50 / st.total));
 
                 const item = document.createElement('div');
                 item.className = 'tier-prog-item ' + (selectedTier === String(t) ? 'active-tier' : '');
@@ -933,14 +695,15 @@
                         '<svg class="ring-svg" viewBox="0 0 42 42">' +
                             '<circle class="ring-bg" cx="21" cy="21" r="17"></circle>' +
                             '<circle class="ring-fill-completed" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + compOffset + '"></circle>' +
-                            '<circle class="ring-fill-top100" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + topOffset + '"></circle>' +
+                            '<circle class="ring-fill-top100" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + top100Offset + '"></circle>' +
+                            '<circle class="ring-fill-top50" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + top50Offset + '"></circle>' +
                         '</svg>' +
                         '<img class="tier-ring-icon" src="' + getTierIconUrl(t) + '" alt="T' + t + '" onerror="this.outerHTML=\'<span class=\\\'tier-ring-fallback\\\'>' + t + '</span>\'">' +
                     '</div>' +
                     '<div class="tier-prog-info">' +
                         '<span class="tier-prog-title">TIER ' + t + '</span>' +
                         '<span class="tier-prog-counts">' + st.completed + ' / ' + st.total + '</span>' +
-                        '<span class="tier-prog-top">👑 ' + st.top100 + '</span>' +
+                        '<span class="tier-prog-top">👑' + st.top100 + ' • <span style="color:var(--purple-text);">🔮' + st.top50 + '</span></span>' +
                     '</div>';
 
                 item.addEventListener('click', () => {
@@ -956,7 +719,8 @@
             panel.appendChild(tierFrag);
         }
         function getFilteredAndSortedMaps() {
-            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const rawSearch = document.getElementById('search-input').value.trim().toLowerCase();
+            const searchTokens = rawSearch ? rawSearch.split(/\s+/) : [];
             const selectedTier = document.getElementById('tier-filter').value;
             const sortBy = document.getElementById('sort-select').value;
 
@@ -965,10 +729,13 @@
                 let matchesStatus = false;
                 if (currentStatusFilter === 'all') matchesStatus = true;
                 else if (currentStatusFilter === 'new') matchesStatus = Boolean(newlyAddedMap[map.name]);
-                else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100');
+                else if (currentStatusFilter === 'top50') matchesStatus = (status === 'top50');
+                else if (currentStatusFilter === 'top100') matchesStatus = (status === 'top100' || status === 'top50');
+                else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100' || status === 'top50');
                 else matchesStatus = (currentStatusFilter === status);
 
-                const matchesSearch = map.name.toLowerCase().includes(searchQuery);
+                const lowerName = map.name.toLowerCase();
+                const matchesSearch = searchTokens.length === 0 || searchTokens.every(token => lowerName.includes(token));
                 const matchesTier = selectedTier === 'all' || String(map.tier) === selectedTier;
 
                 return matchesStatus && matchesSearch && matchesTier;
@@ -978,14 +745,17 @@
                 filtered = [...filtered].sort((a, b) => (newlyAddedMap[b.name] || 0) - (newlyAddedMap[a.name] || 0));
             } else if (sortBy === 'oldest-first') {
                 filtered = [...filtered].sort((a, b) => (newlyAddedMap[a.name] || 0) - (newlyAddedMap[b.name] || 0));
+            } else if (sortBy === 'status-top50') {
+                const order = { top50: 1, top100: 2, completed: 3, uncompleted: 4 };
+                filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-top100') {
-                const order = { top100: 1, completed: 2, uncompleted: 3 };
+                const order = { top100: 1, top50: 2, completed: 3, uncompleted: 4 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-uncompleted') {
-                const order = { uncompleted: 1, completed: 2, top100: 3 };
+                const order = { uncompleted: 1, completed: 2, top100: 3, top50: 4 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-completed') {
-                const order = { completed: 1, top100: 2, uncompleted: 3 };
+                const order = { completed: 1, top100: 2, top50: 3, uncompleted: 4 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'tier-asc') {
                 filtered = [...filtered].sort((a, b) => (a.tier || 0) - (b.tier || 0));
@@ -1017,14 +787,16 @@
                 const isNew = Boolean(newlyAddedMap[map.name]);
 
                 let badgeText = 'Не пройдена';
-                if (status === 'top100') badgeText = '👑 ПБ в Топ-100';
-                if (status === 'completed') badgeText = '✅ Пройдена';
+                if (status === 'top50') badgeText = '🔮 ПБ в Топ-50';
+                else if (status === 'top100') badgeText = '👑 ПБ в Топ-100';
+                else if (status === 'completed') badgeText = '✅ Пройдена';
 
                 const mapUrl = 'https://cybershoke.net' + '/ru/cs2/leaderboard/kz/maps/' + encodeURIComponent(map.name);
                 const isNewHtml = isNew ? '<span class="new-badge">NEW</span>' : '';
 
                 const popComp = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'completed') ? 'just-toggled' : '';
-                const popTop = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'top100') ? 'just-toggled' : '';
+                const popTop100 = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'top100') ? 'just-toggled' : '';
+                const popTop50 = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'top50') ? 'just-toggled' : '';
 
                 const card = document.createElement('div');
                 card.className = 'map-card ' + status + (isNew && status === 'uncompleted' ? ' is-new-card' : '');
@@ -1045,9 +817,13 @@
                             '<span class="check-box-icon">' + (flags.completed ? '✓' : '') + '</span>' +
                             '<span>Пройдена</span>' +
                         '</div>' +
-                        '<div class="check-btn is-top100 ' + (flags.top100 ? 'checked ' : '') + popTop + '" data-map="' + map.name + '" data-type="top100">' +
+                        '<div class="check-btn is-top100 ' + (flags.top100 ? 'checked ' : '') + popTop100 + '" data-map="' + map.name + '" data-type="top100">' +
                             '<span class="check-box-icon">' + (flags.top100 ? '✓' : '') + '</span>' +
-                            '<span>ПБ Топ-100</span>' +
+                            '<span>Топ-100</span>' +
+                        '</div>' +
+                        '<div class="check-btn is-top50 ' + (flags.top50 ? 'checked ' : '') + popTop50 + '" data-map="' + map.name + '" data-type="top50">' +
+                            '<span class="check-box-icon">' + (flags.top50 ? '✓' : '') + '</span>' +
+                            '<span>Топ-50</span>' +
                         '</div>' +
                     '</div>';
 
@@ -1085,6 +861,7 @@
         document.getElementById('pill-new').addEventListener('click', () => setFilter('new'));
         document.getElementById('pill-completed').addEventListener('click', () => setFilter('completed'));
         document.getElementById('pill-top100').addEventListener('click', () => setFilter('top100'));
+        document.getElementById('pill-top50').addEventListener('click', () => setFilter('top50'));
 
         document.getElementById('clear-new-btn').addEventListener('click', () => {
             newlyAddedMap = {};
@@ -1097,7 +874,21 @@
             showToast('🧹 Все синие метки <b>NEW</b> очищены.');
         });
 
-        document.getElementById('search-input').addEventListener('input', renderMaps);
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+
+        searchInput.addEventListener('input', () => {
+            clearSearchBtn.classList.toggle('visible', searchInput.value.length > 0);
+            renderMaps();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
+            renderMaps();
+            searchInput.focus();
+        });
+
         document.getElementById('tier-filter').addEventListener('change', () => {
             updateStats();
             renderMaps();
@@ -1107,7 +898,8 @@
         document.getElementById('reset-filters-btn').addEventListener('click', () => {
             document.getElementById('sort-select').value = 'default';
             document.getElementById('tier-filter').value = 'all';
-            document.getElementById('search-input').value = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
             setFilter('all');
             updateStats();
         });
