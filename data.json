@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026 12:54 МСК",
+  "updated_at": "28.12.2026 23:51 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1195,6 +1195,31 @@
       "name": "kz_mjs_tumoraxith",
       "tier": 8,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
+    },
+    {
+      "name": "kz_refurinfunflay",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_refurinfunflay.jpg"
+    },
+    {
+      "name": "kz_hb_fafnir",
+      "tier": 4,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_hb_fafnir.jpg"
+    },
+    {
+      "name": "kz_sxb2_misato",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_misato.jpg"
+    },
+    {
+      "name": "kz_lionharder",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_lionharder.jpg"
+    },
+    {
+      "name": "kz_skiz",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_skiz.jpg"
     }
   ]
 }
