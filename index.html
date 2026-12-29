@@ -18,10 +18,6 @@
             --orb-3: rgba(168, 85, 247, 0.11);
             --theme-accent: #818cf8;
 
-            --purple-glow: rgba(192, 38, 211, 0.28);
-            --purple-border: rgba(217, 70, 239, 0.72);
-            --purple-text: #f0abfc;
-
             --gold-glow: rgba(250, 204, 21, 0.16);
             --gold-border: rgba(250, 204, 21, 0.45);
             --gold-text: #fde047;
@@ -82,12 +78,12 @@
         header { padding: 1.4rem 1.8rem; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; }
         .header-left { display: flex; align-items: center; gap: 1.15rem; }
 
-        .main-ring-wrap { position: relative; width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .main-ring-wrap { position: relative; width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.18s ease; }
+        .main-ring-wrap:hover { transform: scale3d(1.06, 1.06, 1); }
         .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
         .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 5.5; }
         .ring-fill-completed { fill: none; stroke: #10b981; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45)); }
         .ring-fill-top100 { fill: none; stroke: #eab308; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.55)); }
-        .ring-fill-top50 { fill: none; stroke: #d946ef; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(217, 70, 239, 0.65)); }
 
         .main-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; color: #fff; line-height: 1; }
         .title-block h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(90deg, #ffffff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -107,7 +103,6 @@
         .stat-pill.clickable:hover { background: rgba(255, 255, 255, 0.08); transform: translate3d(0, -2px, 0); }
         .stat-pill span.label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-pill span.value { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
-        .stat-pill.purple span.value { color: var(--purple-text); text-shadow: 0 0 12px rgba(217, 70, 239, 0.5); }
         .stat-pill.gold span.value { color: var(--gold-text); }
         .stat-pill.green span.value { color: var(--green-text); }
         .stat-pill.blue span.value { color: var(--blue-text); }
@@ -116,24 +111,131 @@
         .btn-action { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 0.6rem 1rem; border-radius: 13px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease; will-change: transform; }
         .btn-action:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); transform: translate3d(0, -1px, 0); }
         .btn-action:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .btn-action.progress-trigger { border-color: rgba(129, 140, 248, 0.45); background: rgba(99, 102, 241, 0.15); }
+        .btn-action.progress-trigger:hover { background: rgba(99, 102, 241, 0.28); }
 
         .btn-secondary { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); color: var(--text-muted); padding: 0.6rem 0.85rem; border-radius: 13px; cursor: pointer; font-size: 0.82rem; transition: background 0.18s ease, color 0.18s ease; }
         .btn-secondary:hover { background: var(--glass-hover); color: #fff; }
 
-        .tier-progress-panel { padding: 0.95rem 1.35rem; margin-bottom: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 0.7rem; }
-        .tier-prog-item { background: rgba(255, 255, 255, 0.025); border: 1px solid var(--glass-border); border-radius: 14px; padding: 0.55rem 0.7rem; cursor: pointer; display: flex; align-items: center; gap: 0.65rem; transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease; will-change: transform; }
-        .tier-prog-item:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.25); transform: translate3d(0, -2px, 0); }
+        /* =========================================
+           ВЫПЛЫВАЮЩЕЕ ОКНО ПРОГРЕССА СПРАВА (DRAWER)
+           ========================================= */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .progress-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 390px;
+            max-width: 92vw;
+            z-index: 100;
+            background: rgba(12, 13, 18, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: -16px 0 48px rgba(0, 0, 0, 0.85);
+            padding: 1.5rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            overflow-y: auto;
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .progress-drawer.open {
+            transform: translate3d(0, 0, 0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .drawer-header h2 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .drawer-close-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.18s ease;
+        }
+        .drawer-close-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+        .drawer-summary-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .drawer-summary-info { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+        .drawer-summary-info strong { color: #fff; font-size: 0.96rem; }
+
+        .tier-progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .tier-prog-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 0.65rem 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            will-change: transform;
+        }
+
+        .tier-prog-item:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); transform: translate3d(-2px, 0, 0); }
         .tier-prog-item.active-tier { background: rgba(255, 255, 255, 0.12); border-color: var(--theme-accent); }
 
-        .tier-ring-box { position: relative; width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .tier-ring-box .ring-bg, .tier-ring-box .ring-fill-completed, .tier-ring-box .ring-fill-top100, .tier-ring-box .ring-fill-top50 { stroke-width: 4; }
-        .tier-ring-icon { position: absolute; width: 21px; height: 21px; object-fit: contain; pointer-events: none; }
-        .tier-ring-fallback { position: absolute; font-size: 0.78rem; font-weight: 800; color: #fff; }
+        .tier-prog-left { display: flex; align-items: center; gap: 0.75rem; }
+        .tier-ring-box { position: relative; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .tier-ring-box .ring-bg, .tier-ring-box .ring-fill-completed, .tier-ring-box .ring-fill-top100 { stroke-width: 4; }
+        .tier-ring-icon { position: absolute; width: 22px; height: 22px; object-fit: contain; pointer-events: none; }
+        .tier-ring-fallback { position: absolute; font-size: 0.8rem; font-weight: 800; color: #fff; }
 
-        .tier-prog-info { display: flex; flex-direction: column; min-width: 0; }
-        .tier-prog-title { font-size: 0.78rem; font-weight: 700; color: #fff; }
-        .tier-prog-counts { font-size: 0.71rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
-        .tier-prog-top { font-size: 0.68rem; color: var(--gold-text); margin-top: 1px; white-space: nowrap; }
+        .tier-prog-info { display: flex; flex-direction: column; }
+        .tier-prog-title { font-size: 0.86rem; font-weight: 700; color: #fff; }
+        .tier-prog-counts { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+        .tier-prog-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+        .tier-prog-pct { font-size: 0.84rem; font-weight: 700; color: var(--green-text); }
+        .tier-prog-top { font-size: 0.74rem; color: var(--gold-text); }
 
         .toast { display: none; padding: 0.85rem 1.25rem; margin-bottom: 1.25rem; border-radius: 14px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; font-size: 0.9rem; justify-content: space-between; align-items: center; gap: 1rem; }
         .toast.show { display: flex; }
@@ -145,7 +247,6 @@
         button.filter-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); color: var(--text-muted); padding: 0.52rem 0.9rem; border-radius: 12px; cursor: pointer; font-size: 0.85rem; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease; }
         button.filter-btn:hover { background: var(--glass-hover); color: #fff; }
         button.filter-btn.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; font-weight: 600; }
-        button.filter-btn.purple-btn.active { background: rgba(192, 38, 211, 0.25); border-color: var(--purple-border); color: var(--purple-text); box-shadow: 0 0 16px rgba(217, 70, 239, 0.35); }
         button.filter-btn.new-btn.has-new { border-color: var(--blue-border); color: var(--blue-text); background: rgba(56, 189, 248, 0.08); }
         button.filter-btn.new-btn.active { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #fff; }
 
@@ -166,7 +267,7 @@
             outline: none;
             font-size: 0.88rem;
         }
-        input[type="text"] { padding-right: 2rem; min-width: 210px; }
+        input[type="text"] { padding-right: 2rem; min-width: 215px; }
         .clear-search-btn { position: absolute; right: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; display: none; padding: 2px 4px; }
         .clear-search-btn:hover { color: #fff; }
         .clear-search-btn.visible { display: block; }
@@ -175,7 +276,7 @@
         input[type="text"]:focus, select:focus { border-color: rgba(255, 255, 255, 0.35); }
         select option { background: #111116; color: #f3f4f6; }
 
-        .maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.4rem; }
+        .maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.4rem; }
 
         .map-card {
             background: var(--glass-bg);
@@ -194,17 +295,6 @@
         }
 
         .map-card:hover { transform: translate3d(0, -4px, 0); background: var(--glass-hover); }
-
-        /* Ярко-фиолетовое свечение для карт в Топ-50 */
-        .map-card.top50 {
-            border-color: var(--purple-border);
-            box-shadow: 0 0 28px var(--purple-glow), inset 0 0 18px rgba(192, 38, 211, 0.14);
-            background: rgba(192, 38, 211, 0.055);
-        }
-        .map-card.top50:hover {
-            box-shadow: 0 4px 36px rgba(217, 70, 239, 0.42), inset 0 0 22px rgba(192, 38, 211, 0.2);
-        }
-
         .map-card.top100 { border-color: var(--gold-border); box-shadow: 0 8px 30px var(--gold-glow); }
         .map-card.completed { border-color: var(--green-border); box-shadow: 0 8px 25px var(--green-glow); }
         .map-card.is-new-card { border-color: var(--blue-border); box-shadow: 0 8px 25px var(--blue-glow); }
@@ -221,7 +311,6 @@
         .tier-svg-icon { width: 20px; height: 20px; object-fit: contain; display: block; }
 
         .status-badge { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 5px 10px; border-radius: 9px; font-size: 0.75rem; font-weight: 700; }
-        .status-badge.top50 { background: rgba(192, 38, 211, 0.32); border: 1px solid var(--purple-border); color: var(--purple-text); box-shadow: 0 0 14px rgba(217, 70, 239, 0.45); }
         .status-badge.top100 { background: rgba(250, 204, 21, 0.22); border: 1px solid var(--gold-border); color: var(--gold-text); }
         .status-badge.completed { background: rgba(52, 211, 153, 0.22); border: 1px solid var(--green-border); color: var(--green-text); }
         .status-badge.uncompleted { background: rgba(0, 0, 0, 0.68); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
@@ -231,15 +320,14 @@
         .map-title { position: absolute; bottom: 10px; left: 14px; right: 14px; z-index: 2; font-size: 1.08rem; font-weight: 700; color: #fff; text-decoration: none; text-shadow: 0 2px 8px rgba(0,0,0,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .map-title:hover { text-decoration: underline; }
 
-        /* 3 кнопки в ряд: Пройдена | Топ-100 | Топ-50 */
-        .card-checks { padding: 0.8rem 0.85rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 5; }
+        .card-checks { padding: 0.85rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 5; }
 
         .check-btn {
-            display: flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.48rem 0.4rem; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.5rem 0.6rem; border-radius: 10px;
             background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); color: var(--text-muted);
-            font-size: 0.78rem; font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap;
+            font-size: 0.82rem; font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap;
             will-change: transform; transform: translate3d(0, 0, 0) scale(1);
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
         }
 
         .check-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
@@ -248,7 +336,7 @@
         @keyframes checkPop { 0% { transform: scale3d(0.88, 0.88, 1); } 55% { transform: scale3d(1.08, 1.08, 1); } 100% { transform: scale3d(1, 1, 1); } }
         .check-btn.just-toggled { animation: checkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-        .check-box-icon { width: 15px; height: 15px; border-radius: 5px; border: 1.5px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; transition: background 0.16s ease, border-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .check-box-icon { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; transition: background 0.16s ease, border-color 0.16s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .check-btn.checked .check-box-icon { transform: scale3d(1.1, 1.1, 1); }
 
         .check-btn.is-completed.checked { background: rgba(52, 211, 153, 0.15); border-color: var(--green-border); color: var(--green-text); }
@@ -257,14 +345,10 @@
         .check-btn.is-top100.checked { background: rgba(250, 204, 21, 0.16); border-color: var(--gold-border); color: var(--gold-text); }
         .check-btn.is-top100.checked .check-box-icon { background: #eab308; border-color: #eab308; color: #050507; font-weight: 900; }
 
-        .check-btn.is-top50.checked { background: rgba(192, 38, 211, 0.24); border-color: var(--purple-border); color: var(--purple-text); box-shadow: 0 0 14px rgba(217, 70, 239, 0.38); }
-        .check-btn.is-top50.checked .check-box-icon { background: #d946ef; border-color: #d946ef; color: #050507; font-weight: 900; }
-
         .spark-particle { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 9999; will-change: transform, opacity; animation: sparkFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes sparkFly { 0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.2); } }
 
-        /* СРЕДНИЕ КАРТОЧКИ */
-        .maps-grid.size-medium { grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; }
+        .maps-grid.size-medium { grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 1rem; }
         .maps-grid.size-medium .map-card { border-radius: 15px; }
         .maps-grid.size-medium .card-image-wrap { height: 120px; }
         .maps-grid.size-medium .tier-badge { top: 8px; left: 8px; padding: 2px 7px; font-size: 0.7rem; gap: 4px; border-radius: 7px; }
@@ -272,12 +356,11 @@
         .maps-grid.size-medium .status-badge { top: 8px; right: 8px; padding: 3px 7px; font-size: 0.68rem; border-radius: 7px; }
         .maps-grid.size-medium .new-badge { top: 36px; left: 8px; font-size: 0.62rem; padding: 1px 6px; }
         .maps-grid.size-medium .map-title { bottom: 8px; left: 10px; right: 10px; font-size: 0.94rem; }
-        .maps-grid.size-medium .card-checks { padding: 0.55rem 0.6rem; gap: 0.35rem; }
-        .maps-grid.size-medium .check-btn { padding: 0.38rem 0.3rem; font-size: 0.71rem; gap: 0.25rem; border-radius: 8px; }
-        .maps-grid.size-medium .check-box-icon { width: 13px; height: 13px; font-size: 9px; }
+        .maps-grid.size-medium .card-checks { padding: 0.6rem 0.7rem; gap: 0.45rem; }
+        .maps-grid.size-medium .check-btn { padding: 0.4rem 0.45rem; font-size: 0.75rem; gap: 0.35rem; border-radius: 8px; }
+        .maps-grid.size-medium .check-box-icon { width: 14px; height: 14px; font-size: 10px; }
 
-        /* МЕЛКИЕ КАРТОЧКИ */
-        .maps-grid.size-small { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 0.75rem; }
+        .maps-grid.size-small { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.75rem; }
         .maps-grid.size-small .map-card { border-radius: 13px; }
         .maps-grid.size-small .card-image-wrap { height: 92px; }
         .maps-grid.size-small .tier-badge { top: 6px; left: 6px; padding: 2px 5px; font-size: 0.64rem; gap: 3px; border-radius: 6px; }
@@ -286,9 +369,9 @@
         .maps-grid.size-small .status-badge { top: 6px; right: 6px; padding: 2px 6px; font-size: 0.62rem; border-radius: 6px; }
         .maps-grid.size-small .new-badge { top: 30px; left: 6px; font-size: 0.58rem; padding: 1px 5px; }
         .maps-grid.size-small .map-title { bottom: 6px; left: 8px; right: 8px; font-size: 0.82rem; }
-        .maps-grid.size-small .card-checks { padding: 0.42rem 0.45rem; gap: 0.28rem; }
-        .maps-grid.size-small .check-btn { padding: 0.3rem 0.2rem; font-size: 0.64rem; gap: 0.2rem; border-radius: 7px; }
-        .maps-grid.size-small .check-box-icon { width: 11px; height: 11px; font-size: 8px; border-radius: 4px; }
+        .maps-grid.size-small .card-checks { padding: 0.45rem 0.5rem; gap: 0.35rem; }
+        .maps-grid.size-small .check-btn { padding: 0.32rem 0.3rem; font-size: 0.68rem; gap: 0.25rem; border-radius: 7px; }
+        .maps-grid.size-small .check-box-icon { width: 12px; height: 12px; font-size: 9px; border-radius: 4px; }
 
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); font-size: 1rem; }
 
@@ -305,17 +388,44 @@
         <div class="ambient-light light-3"></div>
     </div>
 
+    <!-- Выплывающая панель прогресса справа -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="progress-drawer" id="progress-drawer">
+        <div class="drawer-header">
+            <h2>📊 Прогресс по тирам</h2>
+            <button class="drawer-close-btn" id="drawer-close-btn" title="Закрыть">✕</button>
+        </div>
+        <div class="drawer-summary-card">
+            <div class="main-ring-wrap" style="width: 58px; height: 58px;">
+                <svg class="ring-svg" viewBox="0 0 64 64">
+                    <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
+                    <circle class="ring-fill-completed" id="drawer-ring-completed" cx="32" cy="32" r="27"
+                            stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
+                    <circle class="ring-fill-top100" id="drawer-ring-top100" cx="32" cy="32" r="27"
+                            stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
+                </svg>
+                <div class="main-ring-label">
+                    <span id="drawer-ring-pct">0%</span>
+                </div>
+            </div>
+            <div class="drawer-summary-info">
+                <strong id="drawer-summary-title">Пройдено 0 из 0 карт</strong>
+                <span style="color: var(--green-text);" id="drawer-summary-comp">✅ Пройдено: 0</span>
+                <span style="color: var(--gold-text);" id="drawer-summary-top">👑 ПБ в Топ-100: 0</span>
+            </div>
+        </div>
+        <div class="tier-progress-list" id="tier-progress-panel"></div>
+    </aside>
+
     <div class="container">
         <header class="glass-panel">
             <div class="header-left">
-                <div class="main-ring-wrap" title="Общий прогресс: Пройдено / Топ-100 / Топ-50">
+                <div class="main-ring-wrap" id="open-drawer-ring" title="Нажми, чтобы открыть прогресс по тирам">
                     <svg class="ring-svg" viewBox="0 0 64 64">
                         <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
                         <circle class="ring-fill-completed" id="main-ring-completed" cx="32" cy="32" r="27"
                                 stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
                         <circle class="ring-fill-top100" id="main-ring-top100" cx="32" cy="32" r="27"
-                                stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
-                        <circle class="ring-fill-top50" id="main-ring-top50" cx="32" cy="32" r="27"
                                 stroke-dasharray="169.65" stroke-dashoffset="169.65"></circle>
                     </svg>
                     <div class="main-ring-label">
@@ -355,13 +465,10 @@
                         <span class="label">ПБ в Топ-100</span>
                         <span class="value" id="stat-top100">0</span>
                     </div>
-                    <div class="stat-pill purple clickable" id="pill-top50" title="Показать ПБ в Топ-50">
-                        <span class="label">ПБ в Топ-50</span>
-                        <span class="value" id="stat-top50">0</span>
-                    </div>
                 </div>
 
                 <div class="action-buttons">
+                    <button class="btn-action progress-trigger" id="open-drawer-btn" title="Открыть прогресс заполнения по тирам">📊 Прогресс</button>
                     <button class="btn-action" id="refresh-btn">🔄 Обновить</button>
                     <button class="btn-action" id="random-btn" title="Выбрать случайную карту из текущего списка">🎲 Случайная</button>
                     <button class="btn-secondary" id="export-btn" title="Скачать файл с твоими отметками">💾 Экспорт</button>
@@ -370,8 +477,6 @@
                 </div>
             </div>
         </header>
-
-        <section class="tier-progress-panel glass-panel" id="tier-progress-panel"></section>
 
         <div class="toast glass-panel" id="toast-msg">
             <span id="toast-text"></span>
@@ -383,7 +488,6 @@
                 <div class="filter-group">
                     <button class="filter-btn active" data-filter="all">Все карты</button>
                     <button class="filter-btn new-btn" data-filter="new" id="new-filter-btn">🆕 Только новые (0)</button>
-                    <button class="filter-btn purple-btn" data-filter="top50">🔮 ПБ в Топ-50</button>
                     <button class="filter-btn" data-filter="top100">👑 ПБ в Топ-100</button>
                     <button class="filter-btn" data-filter="completed">✅ Пройденные</button>
                     <button class="filter-btn" data-filter="uncompleted">🔒 Не пройденные</button>
@@ -401,7 +505,6 @@
                         <option value="default">Сортировка: По умолчанию</option>
                         <option value="newest-first">🆕 Сначала новые</option>
                         <option value="oldest-first">Сначала старые</option>
-                        <option value="status-top50">🔮 Статус: Сначала Топ-50</option>
                         <option value="status-top100">👑 Статус: Сначала Топ-100</option>
                         <option value="status-uncompleted">Статус: Сначала не пройденные</option>
                         <option value="status-completed">Статус: Сначала пройденные</option>
@@ -451,6 +554,30 @@
         let currentStatusFilter = 'all';
         let currentCardSize = 'large';
         let lastToggledInfo = null;
+
+        // Управление выплывающей панелью прогресса справа
+        const progressDrawer = document.getElementById('progress-drawer');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+        function openProgressDrawer() {
+            progressDrawer.classList.add('open');
+            drawerBackdrop.classList.add('open');
+        }
+
+        function closeProgressDrawer() {
+            progressDrawer.classList.remove('open');
+            drawerBackdrop.classList.remove('open');
+        }
+
+        document.getElementById('open-drawer-btn').addEventListener('click', openProgressDrawer);
+        document.getElementById('open-drawer-ring').addEventListener('click', openProgressDrawer);
+        document.getElementById('drawer-close-btn').addEventListener('click', closeProgressDrawer);
+        drawerBackdrop.addEventListener('click', closeProgressDrawer);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && progressDrawer.classList.contains('open')) {
+                closeProgressDrawer();
+            }
+        });
 
         function spawnSparks(x, y, color) {
             const count = 8;
@@ -563,8 +690,7 @@
             const raw = userProgress[mapName] || {};
             return {
                 completed: Boolean(raw.completed),
-                top100: Boolean(raw.top100),
-                top50: Boolean(raw.top50)
+                top100: Boolean(raw.top100)
             };
         }
 
@@ -573,32 +699,22 @@
             const updated = { ...current };
             let turnedOn = false;
 
-            if (flagType === 'top50') {
-                updated.top50 = !current.top50;
-                if (updated.top50) {
-                    updated.top100 = true;
-                    updated.completed = true;
-                    turnedOn = true;
-                }
-            } else if (flagType === 'top100') {
+            if (flagType === 'top100') {
                 updated.top100 = !current.top100;
                 if (updated.top100) {
                     updated.completed = true;
                     turnedOn = true;
-                } else {
-                    updated.top50 = false;
                 }
             } else if (flagType === 'completed') {
                 updated.completed = !current.completed;
                 if (!updated.completed) {
                     updated.top100 = false;
-                    updated.top50 = false;
                 } else {
                     turnedOn = true;
                 }
             }
 
-            if (!updated.completed && !updated.top100 && !updated.top50) {
+            if (!updated.completed && !updated.top100) {
                 delete userProgress[mapName];
             } else {
                 userProgress[mapName] = updated;
@@ -607,9 +723,7 @@
             lastToggledInfo = { map: mapName, type: flagType };
 
             if (turnedOn && clickEvent) {
-                let sparkColor = '#34d399';
-                if (flagType === 'top100') sparkColor = '#fde047';
-                if (flagType === 'top50') sparkColor = '#e879f9';
+                const sparkColor = flagType === 'top100' ? '#fde047' : '#34d399';
                 spawnSparks(clickEvent.clientX, clickEvent.clientY, sparkColor);
             }
 
@@ -620,7 +734,6 @@
 
         function getMapStatus(mapName) {
             const flags = getMapFlags(mapName);
-            if (flags.top50) return 'top50';
             if (flags.top100) return 'top100';
             if (flags.completed) return 'completed';
             return 'uncompleted';
@@ -638,25 +751,22 @@
             const total = allMaps.length;
             let completed = 0;
             let top100 = 0;
-            let top50 = 0;
 
             const tierStats = {};
             for (let t = 1; t <= 9; t++) {
-                tierStats[t] = { total: 0, completed: 0, top100: 0, top50: 0 };
+                tierStats[t] = { total: 0, completed: 0, top100: 0 };
             }
 
             allMaps.forEach(m => {
                 const flags = getMapFlags(m.name);
                 if (flags.completed) completed++;
                 if (flags.top100) top100++;
-                if (flags.top50) top50++;
 
                 const t = Number(m.tier) || 1;
                 if (tierStats[t]) {
                     tierStats[t].total++;
                     if (flags.completed) tierStats[t].completed++;
                     if (flags.top100) tierStats[t].top100++;
-                    if (flags.top50) tierStats[t].top50++;
                 }
             });
 
@@ -664,13 +774,22 @@
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-completed').textContent = completed + ' (' + pct + '%)';
             document.getElementById('stat-top100').textContent = top100;
-            document.getElementById('stat-top50').textContent = top50;
             document.getElementById('main-ring-pct').textContent = pct + '%';
 
+            // Обновление данных внутри выплывающего окна справа
+            document.getElementById('drawer-ring-pct').textContent = pct + '%';
+            document.getElementById('drawer-summary-title').textContent = 'Пройдено ' + completed + ' из ' + total + ' карт';
+            document.getElementById('drawer-summary-comp').textContent = '✅ Пройдено: ' + completed + ' (' + pct + '%)';
+            document.getElementById('drawer-summary-top').textContent = '👑 ПБ в Топ-100: ' + top100;
+
             const mainCirc = 2 * Math.PI * 27;
-            document.getElementById('main-ring-completed').style.strokeDashoffset = mainCirc * (1 - (total ? completed / total : 0));
-            document.getElementById('main-ring-top100').style.strokeDashoffset = mainCirc * (1 - (total ? top100 / total : 0));
-            document.getElementById('main-ring-top50').style.strokeDashoffset = mainCirc * (1 - (total ? top50 / total : 0));
+            const compOffsetMain = mainCirc * (1 - (total ? completed / total : 0));
+            const topOffsetMain = mainCirc * (1 - (total ? top100 / total : 0));
+
+            document.getElementById('main-ring-completed').style.strokeDashoffset = compOffsetMain;
+            document.getElementById('main-ring-top100').style.strokeDashoffset = topOffsetMain;
+            document.getElementById('drawer-ring-completed').style.strokeDashoffset = compOffsetMain;
+            document.getElementById('drawer-ring-top100').style.strokeDashoffset = topOffsetMain;
 
             updateNewCounters();
 
@@ -683,27 +802,31 @@
                 const st = tierStats[t];
                 if (st.total === 0) continue;
 
+                const tPct = Math.round((st.completed / st.total) * 100);
                 const compOffset = tierCirc * (1 - (st.completed / st.total));
                 const top100Offset = tierCirc * (1 - (st.top100 / st.total));
-                const top50Offset = tierCirc * (1 - (st.top50 / st.total));
 
                 const item = document.createElement('div');
                 item.className = 'tier-prog-item ' + (selectedTier === String(t) ? 'active-tier' : '');
-                item.title = 'Нажми, чтобы показать только Tier ' + t;
+                item.title = 'Нажми, чтобы отфильтровать Tier ' + t;
                 item.innerHTML =
-                    '<div class="tier-ring-box">' +
-                        '<svg class="ring-svg" viewBox="0 0 42 42">' +
-                            '<circle class="ring-bg" cx="21" cy="21" r="17"></circle>' +
-                            '<circle class="ring-fill-completed" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + compOffset + '"></circle>' +
-                            '<circle class="ring-fill-top100" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + top100Offset + '"></circle>' +
-                            '<circle class="ring-fill-top50" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + top50Offset + '"></circle>' +
-                        '</svg>' +
-                        '<img class="tier-ring-icon" src="' + getTierIconUrl(t) + '" alt="T' + t + '" onerror="this.outerHTML=\'<span class=\\\'tier-ring-fallback\\\'>' + t + '</span>\'">' +
+                    '<div class="tier-prog-left">' +
+                        '<div class="tier-ring-box">' +
+                            '<svg class="ring-svg" viewBox="0 0 42 42">' +
+                                '<circle class="ring-bg" cx="21" cy="21" r="17"></circle>' +
+                                '<circle class="ring-fill-completed" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + compOffset + '"></circle>' +
+                                '<circle class="ring-fill-top100" cx="21" cy="21" r="17" stroke-dasharray="' + tierCirc + '" stroke-dashoffset="' + top100Offset + '"></circle>' +
+                            '</svg>' +
+                            '<img class="tier-ring-icon" src="' + getTierIconUrl(t) + '" alt="T' + t + '" onerror="this.outerHTML=\'<span class=\\\'tier-ring-fallback\\\'>' + t + '</span>\'">' +
+                        '</div>' +
+                        '<div class="tier-prog-info">' +
+                            '<span class="tier-prog-title">TIER ' + t + '</span>' +
+                            '<span class="tier-prog-counts">Пройдено: ' + st.completed + ' из ' + st.total + '</span>' +
+                        '</div>' +
                     '</div>' +
-                    '<div class="tier-prog-info">' +
-                        '<span class="tier-prog-title">TIER ' + t + '</span>' +
-                        '<span class="tier-prog-counts">' + st.completed + ' / ' + st.total + '</span>' +
-                        '<span class="tier-prog-top">👑' + st.top100 + ' • <span style="color:var(--purple-text);">🔮' + st.top50 + '</span></span>' +
+                    '<div class="tier-prog-right">' +
+                        '<span class="tier-prog-pct">' + tPct + '%</span>' +
+                        '<span class="tier-prog-top">👑 ' + st.top100 + '</span>' +
                     '</div>';
 
                 item.addEventListener('click', () => {
@@ -711,6 +834,7 @@
                     tierSelect.value = (tierSelect.value === String(t)) ? 'all' : String(t);
                     updateStats();
                     renderMaps();
+                    closeProgressDrawer();
                 });
                 tierFrag.appendChild(item);
             }
@@ -718,6 +842,7 @@
             panel.innerHTML = '';
             panel.appendChild(tierFrag);
         }
+
         function getFilteredAndSortedMaps() {
             const rawSearch = document.getElementById('search-input').value.trim().toLowerCase();
             const searchTokens = rawSearch ? rawSearch.split(/\s+/) : [];
@@ -729,9 +854,8 @@
                 let matchesStatus = false;
                 if (currentStatusFilter === 'all') matchesStatus = true;
                 else if (currentStatusFilter === 'new') matchesStatus = Boolean(newlyAddedMap[map.name]);
-                else if (currentStatusFilter === 'top50') matchesStatus = (status === 'top50');
-                else if (currentStatusFilter === 'top100') matchesStatus = (status === 'top100' || status === 'top50');
-                else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100' || status === 'top50');
+                else if (currentStatusFilter === 'top100') matchesStatus = (status === 'top100');
+                else if (currentStatusFilter === 'completed') matchesStatus = (status === 'completed' || status === 'top100');
                 else matchesStatus = (currentStatusFilter === status);
 
                 const lowerName = map.name.toLowerCase();
@@ -745,17 +869,14 @@
                 filtered = [...filtered].sort((a, b) => (newlyAddedMap[b.name] || 0) - (newlyAddedMap[a.name] || 0));
             } else if (sortBy === 'oldest-first') {
                 filtered = [...filtered].sort((a, b) => (newlyAddedMap[a.name] || 0) - (newlyAddedMap[b.name] || 0));
-            } else if (sortBy === 'status-top50') {
-                const order = { top50: 1, top100: 2, completed: 3, uncompleted: 4 };
-                filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-top100') {
-                const order = { top100: 1, top50: 2, completed: 3, uncompleted: 4 };
+                const order = { top100: 1, completed: 2, uncompleted: 3 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-uncompleted') {
-                const order = { uncompleted: 1, completed: 2, top100: 3, top50: 4 };
+                const order = { uncompleted: 1, completed: 2, top100: 3 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'status-completed') {
-                const order = { completed: 1, top100: 2, top50: 3, uncompleted: 4 };
+                const order = { completed: 1, top100: 2, uncompleted: 3 };
                 filtered = [...filtered].sort((a, b) => order[getMapStatus(a.name)] - order[getMapStatus(b.name)]);
             } else if (sortBy === 'tier-asc') {
                 filtered = [...filtered].sort((a, b) => (a.tier || 0) - (b.tier || 0));
@@ -787,8 +908,7 @@
                 const isNew = Boolean(newlyAddedMap[map.name]);
 
                 let badgeText = 'Не пройдена';
-                if (status === 'top50') badgeText = '🔮 ПБ в Топ-50';
-                else if (status === 'top100') badgeText = '👑 ПБ в Топ-100';
+                if (status === 'top100') badgeText = '👑 ПБ в Топ-100';
                 else if (status === 'completed') badgeText = '✅ Пройдена';
 
                 const mapUrl = 'https://cybershoke.net' + '/ru/cs2/leaderboard/kz/maps/' + encodeURIComponent(map.name);
@@ -796,7 +916,6 @@
 
                 const popComp = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'completed') ? 'just-toggled' : '';
                 const popTop100 = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'top100') ? 'just-toggled' : '';
-                const popTop50 = (lastToggledInfo && lastToggledInfo.map === map.name && lastToggledInfo.type === 'top50') ? 'just-toggled' : '';
 
                 const card = document.createElement('div');
                 card.className = 'map-card ' + status + (isNew && status === 'uncompleted' ? ' is-new-card' : '');
@@ -819,11 +938,7 @@
                         '</div>' +
                         '<div class="check-btn is-top100 ' + (flags.top100 ? 'checked ' : '') + popTop100 + '" data-map="' + map.name + '" data-type="top100">' +
                             '<span class="check-box-icon">' + (flags.top100 ? '✓' : '') + '</span>' +
-                            '<span>Топ-100</span>' +
-                        '</div>' +
-                        '<div class="check-btn is-top50 ' + (flags.top50 ? 'checked ' : '') + popTop50 + '" data-map="' + map.name + '" data-type="top50">' +
-                            '<span class="check-box-icon">' + (flags.top50 ? '✓' : '') + '</span>' +
-                            '<span>Топ-50</span>' +
+                            '<span>ПБ Топ-100</span>' +
                         '</div>' +
                     '</div>';
 
@@ -834,6 +949,7 @@
             grid.appendChild(fragment);
             lastToggledInfo = null;
         }
+
         document.getElementById('theme-picker').addEventListener('click', (e) => {
             const dot = e.target.closest('.theme-dot');
             if (!dot) return;
@@ -861,7 +977,6 @@
         document.getElementById('pill-new').addEventListener('click', () => setFilter('new'));
         document.getElementById('pill-completed').addEventListener('click', () => setFilter('completed'));
         document.getElementById('pill-top100').addEventListener('click', () => setFilter('top100'));
-        document.getElementById('pill-top50').addEventListener('click', () => setFilter('top50'));
 
         document.getElementById('clear-new-btn').addEventListener('click', () => {
             newlyAddedMap = {};
