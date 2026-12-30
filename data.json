@@ -1,5 +1,5 @@
 {
-  "updated_at": "30.12.2026 12:24 МСК",
+  "updated_at": "30.12.2026 20:42 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1220,6 +1220,36 @@
       "name": "kz_mjs_tumoraxith",
       "tier": 8,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
+    },
+    {
+      "name": "kz_butterfly",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_butterfly.jpg"
+    },
+    {
+      "name": "kz_bhop_badges2",
+      "tier": 4,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_bhop_badges2.jpg"
+    },
+    {
+      "name": "kz_portalclimb",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_portalclimb.jpg"
+    },
+    {
+      "name": "kz_sxb2_slideasy",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_slideasy.jpg"
+    },
+    {
+      "name": "kz_sandbox",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sandbox.jpg"
+    },
+    {
+      "name": "kz_surf_larry",
+      "tier": 1,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_surf_larry.jpg"
     }
   ]
 }
