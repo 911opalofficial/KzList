@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.01.2027 00:53 МСК",
+  "updated_at": "01.01.2027 05:46 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -382,6 +382,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwitown.jpg"
     },
     {
+      "name": "bkz_goldbhop",
+      "tier": 2,
+      "image": "https://cloud.cybershoke.net/img/maps/2/bkz_goldbhop.jpg"
+    },
+    {
       "name": "kz_2fast",
       "tier": 3,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_2fast.jpg"
@@ -395,11 +400,6 @@
       "name": "kz_shift",
       "tier": 3,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_shift.jpg"
-    },
-    {
-      "name": "bkz_goldbhop",
-      "tier": 2,
-      "image": "https://cloud.cybershoke.net/img/maps/2/bkz_goldbhop.jpg"
     },
     {
       "name": "kz_kiwinoumena",
@@ -447,6 +447,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwi_lars.jpg"
     },
     {
+      "name": "kz_holyspace",
+      "tier": 3,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_holyspace.jpg"
+    },
+    {
       "name": "kz_kuutio",
       "tier": 3,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_kuutio.jpg"
@@ -455,11 +460,6 @@
       "name": "kz_why",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_why.jpg"
-    },
-    {
-      "name": "kz_holyspace",
-      "tier": 3,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_holyspace.jpg"
     },
     {
       "name": "kz_antharas",
@@ -637,14 +637,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mediumcastle.jpg"
     },
     {
-      "name": "kz_kiwitech",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwitech.jpg"
-    },
-    {
       "name": "kz_refurinfunflay",
       "tier": 2,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_refurinfunflay.jpg"
+    },
+    {
+      "name": "kz_kiwitech",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwitech.jpg"
     },
     {
       "name": "kz_worlds2026_green",
@@ -667,6 +667,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_custos.jpg"
     },
     {
+      "name": "kz_worlds2026_red",
+      "tier": 3,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_red.jpg"
+    },
+    {
       "name": "kz_slide_era",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_slide_era.jpg"
@@ -675,11 +680,6 @@
       "name": "kz_sxb2_isbhop",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_isbhop.jpg"
-    },
-    {
-      "name": "kz_worlds2026_red",
-      "tier": 3,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_red.jpg"
     },
     {
       "name": "kz_kiwiqualia",
@@ -692,6 +692,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_warrior.jpg"
     },
     {
+      "name": "kz_worlds2026_purple",
+      "tier": 2,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_purple.jpg"
+    },
+    {
       "name": "kz_alfie",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_alfie.jpg"
@@ -700,11 +705,6 @@
       "name": "kz_hoist",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_hoist.jpg"
-    },
-    {
-      "name": "kz_worlds2026_purple",
-      "tier": 2,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_purple.jpg"
     },
     {
       "name": "kz_ggsh",
@@ -717,24 +717,24 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_fastcombowombo_v2.jpg"
     },
     {
+      "name": "kz_butterfly",
+      "tier": 2,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_butterfly.jpg"
+    },
+    {
       "name": "kz_mescaline",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mescaline.jpg"
     },
     {
-      "name": "kz_hitech",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_hitech.jpg"
+      "name": "bkz_fapzor",
+      "tier": 3,
+      "image": "https://cloud.cybershoke.net/img/maps/2/bkz_fapzor.jpg"
     },
     {
       "name": "kz_azure",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_azure.jpg"
-    },
-    {
-      "name": "bkz_fapzor",
-      "tier": 3,
-      "image": "https://cloud.cybershoke.net/img/maps/2/bkz_fapzor.jpg"
     },
     {
       "name": "kz_afterlife",
@@ -762,6 +762,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_minecraft_village.jpg"
     },
     {
+      "name": "kz_fuyu",
+      "tier": 2,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_fuyu.jpg"
+    },
+    {
       "name": "kz_slide_dydanhomon2",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_slide_dydanhomon2.jpg"
@@ -780,11 +785,6 @@
       "name": "kz_slowrun",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_slowrun.jpg"
-    },
-    {
-      "name": "kz_butterfly",
-      "tier": 2,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_butterfly.jpg"
     },
     {
       "name": "kz_sxb2_biewan",
@@ -807,14 +807,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_jakke.jpg"
     },
     {
-      "name": "kz_forgotten",
-      "tier": 4,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_forgotten.jpg"
-    },
-    {
       "name": "kz_sxb2_despacito",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_despacito.jpg"
+    },
+    {
+      "name": "kz_forgotten",
+      "tier": 4,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_forgotten.jpg"
     },
     {
       "name": "kz_sxb2_cxz",
@@ -827,9 +827,9 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_worlds2026_yellow.jpg"
     },
     {
-      "name": "kz_sp1_bloodyljs_v2",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sp1_bloodyljs_v2.jpg"
+      "name": "kz_hb_kuu",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_hb_kuu.jpg"
     },
     {
       "name": "kz_headbongo",
@@ -837,19 +837,19 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_headbongo.jpg"
     },
     {
-      "name": "kz_hb_kuu",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_hb_kuu.jpg"
-    },
-    {
-      "name": "kz_slidebober",
+      "name": "kz_sp1_bloodyljs_v2",
       "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_slidebober.jpg"
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sp1_bloodyljs_v2.jpg"
     },
     {
       "name": "kz_gy_agitation",
       "tier": 4,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_gy_agitation.jpg"
+    },
+    {
+      "name": "kz_slidebober",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_slidebober.jpg"
     },
     {
       "name": "kz_blackness",
@@ -870,6 +870,11 @@
       "name": "kz_divert",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_divert.jpg"
+    },
+    {
+      "name": "kz_xmas2026",
+      "tier": 3,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_xmas2026.jpg"
     },
     {
       "name": "kz_kukkojapallokidutus",
@@ -907,14 +912,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_p1.jpg"
     },
     {
-      "name": "kz_ladderdespair",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_ladderdespair.jpg"
-    },
-    {
       "name": "kz_sc_ruins",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sc_ruins.jpg"
+    },
+    {
+      "name": "kz_ladderdespair",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_ladderdespair.jpg"
     },
     {
       "name": "kz_slide_deee",
@@ -932,6 +937,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_retribution.jpg"
     },
     {
+      "name": "kz_claustrophilia",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrophilia.jpg"
+    },
+    {
       "name": "kz_kiwifrozen",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwifrozen.jpg"
@@ -947,9 +957,9 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_communitybhop.jpg"
     },
     {
-      "name": "kz_claustrophilia",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrophilia.jpg"
+      "name": "kz_xmas2025",
+      "tier": 3,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_xmas2025.jpg"
     },
     {
       "name": "kz_bhop_apricity",
@@ -972,14 +982,19 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sirocco.jpg"
     },
     {
+      "name": "kz_sxb2_misato",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_misato.jpg"
+    },
+    {
       "name": "kz_sp1_strafechampion",
       "tier": 7,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sp1_strafechampion.jpg"
     },
     {
-      "name": "kz_sxb2_misato",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_misato.jpg"
+      "name": "kz_sxb2_slideasy",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_slideasy.jpg"
     },
     {
       "name": "kz_columns",
@@ -1037,6 +1052,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_slide_agave.jpg"
     },
     {
+      "name": "kz_bhop_slide",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_bhop_slide.jpg"
+    },
+    {
       "name": "kz_procrastination_f",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_procrastination_f.jpg"
@@ -1047,11 +1067,6 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_xbcmzl.jpg"
     },
     {
-      "name": "kz_bhop_slide",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_bhop_slide.jpg"
-    },
-    {
       "name": "kz_bozo",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_bozo.jpg"
@@ -1060,11 +1075,6 @@
       "name": "kz_unmake",
       "tier": 7,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_unmake.jpg"
-    },
-    {
-      "name": "kz_sxb2_slideasy",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sxb2_slideasy.jpg"
     },
     {
       "name": "kz_surf_abaddon",
@@ -1117,6 +1127,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_slowerrun.jpg"
     },
     {
+      "name": "kz_hitech",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_hitech.jpg"
+    },
+    {
       "name": "kz_hb_fafnir",
       "tier": 5,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_hb_fafnir.jpg"
@@ -1135,6 +1150,11 @@
       "name": "kz_spacemario_xt",
       "tier": 7,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_spacemario_xt.jpg"
+    },
+    {
+      "name": "kz_bhop_badges2",
+      "tier": 5,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_bhop_badges2.jpg"
     },
     {
       "name": "kz_variety_x",
@@ -1162,6 +1182,11 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustrophobia.jpg"
     },
     {
+      "name": "kz_skiz",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_skiz.jpg"
+    },
+    {
       "name": "kz_claustroscend",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_claustroscend.jpg"
@@ -1172,16 +1197,6 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_evelor.jpg"
     },
     {
-      "name": "kz_skiz",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_skiz.jpg"
-    },
-    {
-      "name": "kz_bhop_badges2",
-      "tier": 5,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_bhop_badges2.jpg"
-    },
-    {
       "name": "kz_hb_wangdefa",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_hb_wangdefa.jpg"
@@ -1190,6 +1205,11 @@
       "name": "kz_ambition",
       "tier": 8,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_ambition.jpg"
+    },
+    {
+      "name": "kz_sandbox",
+      "tier": 7,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sandbox.jpg"
     },
     {
       "name": "kz_kiwiconsecration",
@@ -1207,19 +1227,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwipsychosis.jpg"
     },
     {
-      "name": "kz_sandbox",
-      "tier": 7,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_sandbox.jpg"
+      "name": "kz_portalclimb",
+      "tier": 6,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_portalclimb.jpg"
     },
     {
       "name": "kz_lionharder",
       "tier": 7,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_lionharder.jpg"
-    },
-    {
-      "name": "kz_portalclimb",
-      "tier": 6,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_portalclimb.jpg"
     },
     {
       "name": "kz_angina_x",
@@ -1232,14 +1247,14 @@
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_pestiaxith.jpg"
     },
     {
-      "name": "kz_kiwiconvulsion",
-      "tier": 9,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwiconvulsion.jpg"
-    },
-    {
       "name": "kz_surf_larry",
       "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_surf_larry.jpg"
+    },
+    {
+      "name": "kz_kiwiconvulsion",
+      "tier": 9,
+      "image": "https://cloud.cybershoke.net/img/maps/2/kz_kiwiconvulsion.jpg"
     },
     {
       "name": "kz_claustrolapse",
@@ -1250,21 +1265,6 @@
       "name": "kz_mjs_tumoraxith",
       "tier": 8,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_mjs_tumoraxith.jpg"
-    },
-    {
-      "name": "kz_xmas2026",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_xmas2026.jpg"
-    },
-    {
-      "name": "kz_xmas2025",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_xmas2025.jpg"
-    },
-    {
-      "name": "kz_fuyu",
-      "tier": 1,
-      "image": "https://cloud.cybershoke.net/img/maps/2/kz_fuyu.jpg"
     },
     {
       "name": "kz_cryomania",
