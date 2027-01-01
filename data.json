@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.01.2027 05:46 МСК",
+  "updated_at": "01.01.2027 14:12 МСК",
   "maps": [
     {
       "name": "kz_phamous",
@@ -1268,7 +1268,7 @@
     },
     {
       "name": "kz_cryomania",
-      "tier": 1,
+      "tier": 6,
       "image": "https://cloud.cybershoke.net/img/maps/2/kz_cryomania.jpg"
     }
   ]
